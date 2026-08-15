@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Strenge CSP. GitHub Pages erlaubt keine eigenen Header, deshalb als meta-Tag.
+      connect-src ist die eigentliche Schutzwirkung: selbst eingeschleuster Code käme
+      an keinen fremden Host. Jede Erweiterung dieser Liste ist eine bewusste
+      Entscheidung mit Begründung im Commit — siehe .claude/skills/security/SKILL.md
+      blob: wird von den Web Workern von MapLibre gebraucht.
+
+      frame-ancestors fehlt bewusst: die Direktive wird in einem meta-Tag ignoriert und
+      wirkt nur als HTTP-Header. GitHub Pages erlaubt keine eigenen Header, ein
+      Klickjacking-Schutz ist dort also nicht durchsetzbar. Bei einem späteren Umzug auf
+      eigenes Hosting nachrüsten.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' blob:;
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data: blob:;
+               connect-src 'self' https://nominatim.openstreetmap.org;
+               worker-src 'self' blob:;
+               base-uri 'none';
+               object-src 'none'"
+    />
+    <title>OpenEnergyCommunity</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

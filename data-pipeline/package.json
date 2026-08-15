@@ -1,0 +1,11 @@
+{
+  "name": "@oec/data-pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@oec/geo": "workspace:*",
+    "saxes": "^6.0.0"
+  }
+}

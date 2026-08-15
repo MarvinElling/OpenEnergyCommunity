@@ -44,7 +44,10 @@ CityGML 2.0 festgenagelter Parser findet in diesen Dateien schweigend nichts.
 
 - `bldg:RoofSurface` — **semantisch annotiert**, Dachflächen müssen nicht aus
   Volumenkörpern rekonstruiert werden
-- `Flaeche` — verifiziert korrekt, projizierte Fläche
+- `Flaeche` — verifiziert korrekt, und zwar die **echte 3D-Fläche der geneigten Ebene**,
+  nicht der projizierte Grundriss. Gemessen an 224 Schrägdächern: 0,02% Abweichung zur
+  berechneten 3D-Fläche, 11,55% zur Projektion. Wer sie als Grundriss liest, unterschätzt
+  die Belegung auf Schrägdächern um rund 10%.
 - `roofType` — AdV-Codeliste: 1000 Flachdach, 2100 Pultdach, 3100 Satteldach,
   3200 Walmdach, 3300 Krüppelwalmdach, 3400 Mansarddach, 3500 Zeltdach
 - `Grundrissaktualitaet` — Aktualitätsdatum je Gebäude. **Gehört in die Kacheldaten und

@@ -1,0 +1,1687 @@
+{
+ "quelle": "pvlib 0.15.2, solarposition.get_solarposition (SPA nach Reda & Andreas)",
+ "hinweis": "elevation ohne Refraktion; azimuth 0 = Nord, im Uhrzeigersinn",
+ "erzeugt_am": "2026-08-15",
+ "punkte": [
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T05:30",
+   "elevation": -13.655891,
+   "azimuth": 108.878168
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T08:30",
+   "elevation": 10.259716,
+   "azimuth": 142.882781
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T11:30",
+   "elevation": 18.603538,
+   "azimuth": 184.818732
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T13:30",
+   "elevation": 12.210759,
+   "azimuth": 212.748378
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T16:30",
+   "elevation": -10.464798,
+   "azimuth": 247.581351
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T19:30",
+   "elevation": -39.592513,
+   "azimuth": 280.697451
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-05T23:30",
+   "elevation": -63.621752,
+   "azimuth": 10.208897
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T05:30",
+   "elevation": -12.628173,
+   "azimuth": 105.96163
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T08:30",
+   "elevation": 12.065305,
+   "azimuth": 140.401897
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T11:30",
+   "elevation": 21.377359,
+   "azimuth": 183.493308
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T13:30",
+   "elevation": 15.248558,
+   "azimuth": 212.500888
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T16:30",
+   "elevation": -7.50187,
+   "azimuth": 248.344775
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T19:30",
+   "elevation": -36.665908,
+   "azimuth": 281.86571
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-01-21T23:30",
+   "elevation": -61.017436,
+   "azimuth": 6.661501
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T05:30",
+   "elevation": -2.410726,
+   "azimuth": 96.591379
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T08:30",
+   "elevation": 24.272876,
+   "azimuth": 133.563616
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T11:30",
+   "elevation": 35.208423,
+   "azimuth": 184.111162
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T13:30",
+   "elevation": 28.017988,
+   "azimuth": 218.302996
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T16:30",
+   "elevation": 3.093685,
+   "azimuth": 257.32297
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T19:30",
+   "elevation": -26.063893,
+   "azimuth": 292.4209
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-05T23:30",
+   "elevation": -47.129147,
+   "azimuth": 4.981713
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T05:30",
+   "elevation": 3.01535,
+   "azimuth": 93.245371
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T08:30",
+   "elevation": 30.277426,
+   "azimuth": 131.149761
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T11:30",
+   "elevation": 41.423326,
+   "azimuth": 185.935987
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T13:30",
+   "elevation": 33.238886,
+   "azimuth": 222.564048
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T16:30",
+   "elevation": 7.167936,
+   "azimuth": 262.252763
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T19:30",
+   "elevation": -21.676044,
+   "azimuth": 297.488952
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-03-21T23:30",
+   "elevation": -40.782973,
+   "azimuth": 5.927199
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T05:30",
+   "elevation": 20.986242,
+   "azimuth": 79.349158
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T08:30",
+   "elevation": 50.013939,
+   "azimuth": 116.894252
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T11:30",
+   "elevation": 63.363879,
+   "azimuth": 193.798825
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T13:30",
+   "elevation": 51.026157,
+   "azimuth": 241.213298
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T16:30",
+   "elevation": 22.129365,
+   "azimuth": 279.489058
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T19:30",
+   "elevation": -4.352888,
+   "azimuth": 312.00206
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-05T23:30",
+   "elevation": -18.516638,
+   "azimuth": 6.450298
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T05:30",
+   "elevation": 21.11432,
+   "azimuth": 78.082285
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T08:30",
+   "elevation": 50.224447,
+   "azimuth": 115.084269
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T11:30",
+   "elevation": 64.370386,
+   "azimuth": 192.445505
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T13:30",
+   "elevation": 52.189074,
+   "azimuth": 241.168996
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T16:30",
+   "elevation": 23.279759,
+   "azimuth": 279.581932
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T19:30",
+   "elevation": -3.22299,
+   "azimuth": 311.822732
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-06-21T23:30",
+   "elevation": -17.734499,
+   "azimuth": 5.590239
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T05:30",
+   "elevation": 9.50345,
+   "azimuth": 90.315415
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T08:30",
+   "elevation": 37.121989,
+   "azimuth": 129.270554
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T11:30",
+   "elevation": 47.805682,
+   "azimuth": 189.735565
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T13:30",
+   "elevation": 37.996476,
+   "azimuth": 228.664426
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T16:30",
+   "elevation": 10.610238,
+   "azimuth": 268.163919
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T19:30",
+   "elevation": -17.68,
+   "azimuth": 303.18588
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-05T23:30",
+   "elevation": -34.417193,
+   "azimuth": 7.966688
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T05:30",
+   "elevation": 5.858732,
+   "azimuth": 95.449623
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T08:30",
+   "elevation": 32.507422,
+   "azimuth": 134.427911
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T11:30",
+   "elevation": 41.579531,
+   "azimuth": 190.691589
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T13:30",
+   "elevation": 31.983734,
+   "azimuth": 226.515897
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T16:30",
+   "elevation": 5.09865,
+   "azimuth": 265.152129
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T19:30",
+   "elevation": -23.524546,
+   "azimuth": 300.762264
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-09-21T23:30",
+   "elevation": -40.344625,
+   "azimuth": 10.549449
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T05:30",
+   "elevation": -11.127714,
+   "azimuth": 111.256386
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T08:30",
+   "elevation": 11.940661,
+   "azimuth": 145.931756
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T11:30",
+   "elevation": 18.57356,
+   "azimuth": 188.437905
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T13:30",
+   "elevation": 11.041936,
+   "azimuth": 216.04039
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T16:30",
+   "elevation": -12.597471,
+   "azimuth": 250.321583
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T19:30",
+   "elevation": -41.859415,
+   "azimuth": 284.091409
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-05T23:30",
+   "elevation": -62.900032,
+   "azimuth": 17.660311
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T05:30",
+   "elevation": -13.092553,
+   "azimuth": 110.717425
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T08:30",
+   "elevation": 10.247269,
+   "azimuth": 144.794375
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T11:30",
+   "elevation": 17.662138,
+   "azimuth": 186.538792
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T13:30",
+   "elevation": 10.775761,
+   "azimuth": 214.003277
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T16:30",
+   "elevation": -12.225171,
+   "azimuth": 248.297126
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T19:30",
+   "elevation": -41.397453,
+   "azimuth": 281.479816
+  },
+  {
+   "ort": "Thalberg",
+   "lat": 48.64543,
+   "lon": 13.76594,
+   "utc": "2019-12-21T23:30",
+   "elevation": -64.235403,
+   "azimuth": 14.319921
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T05:30",
+   "elevation": -17.97243,
+   "azimuth": 104.017994
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T08:30",
+   "elevation": 3.794685,
+   "azimuth": 139.688427
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T11:30",
+   "elevation": 12.604557,
+   "azimuth": 180.578464
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T13:30",
+   "elevation": 8.294157,
+   "azimuth": 208.355886
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T16:30",
+   "elevation": -10.445413,
+   "azimuth": 245.408855
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T19:30",
+   "elevation": -35.767774,
+   "azimuth": 281.539953
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-05T23:30",
+   "elevation": -57.772758,
+   "azimuth": 0.962241
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T05:30",
+   "elevation": -16.681296,
+   "azimuth": 101.157667
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T08:30",
+   "elevation": 5.679608,
+   "azimuth": 137.30728
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T11:30",
+   "elevation": 15.308615,
+   "azimuth": 179.145658
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T13:30",
+   "elevation": 11.294615,
+   "azimuth": 207.815771
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T16:30",
+   "elevation": -7.414214,
+   "azimuth": 245.812853
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T19:30",
+   "elevation": -32.753217,
+   "azimuth": 282.22618
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-01-21T23:30",
+   "elevation": -55.007796,
+   "azimuth": 358.505146
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T05:30",
+   "elevation": -5.59233,
+   "azimuth": 92.770223
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T08:30",
+   "elevation": 18.153452,
+   "azimuth": 131.210492
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T11:30",
+   "elevation": 29.148486,
+   "azimuth": 178.908051
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T13:30",
+   "elevation": 24.551605,
+   "azimuth": 212.060856
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T16:30",
+   "elevation": 4.151204,
+   "azimuth": 253.494896
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T19:30",
+   "elevation": -21.292784,
+   "azimuth": 291.074723
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-05T23:30",
+   "elevation": -41.086801,
+   "azimuth": 358.771322
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T05:30",
+   "elevation": 0.152467,
+   "azimuth": 90.004326
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T08:30",
+   "elevation": 24.265345,
+   "azimuth": 129.262219
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T11:30",
+   "elevation": 35.440721,
+   "azimuth": 180.136891
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T13:30",
+   "elevation": 30.163369,
+   "azimuth": 215.476472
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T16:30",
+   "elevation": 8.762279,
+   "azimuth": 257.932876
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T19:30",
+   "elevation": -16.530622,
+   "azimuth": 295.565745
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-03-21T23:30",
+   "elevation": -34.801676,
+   "azimuth": 0.18132
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T05:30",
+   "elevation": 19.532877,
+   "azimuth": 78.355532
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T08:30",
+   "elevation": 44.794329,
+   "azimuth": 118.059355
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T11:30",
+   "elevation": 57.711862,
+   "azimuth": 184.00004
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T13:30",
+   "elevation": 49.76715,
+   "azimuth": 229.841343
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T16:30",
+   "elevation": 25.497929,
+   "azimuth": 273.52292
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T19:30",
+   "elevation": 1.664999,
+   "azimuth": 308.662008
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-05T23:30",
+   "elevation": -12.603524,
+   "azimuth": 2.166126
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T05:30",
+   "elevation": 19.803825,
+   "azimuth": 77.125817
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T08:30",
+   "elevation": 45.131591,
+   "azimuth": 116.462004
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T11:30",
+   "elevation": 58.634471,
+   "azimuth": 182.636407
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T13:30",
+   "elevation": 50.905795,
+   "azimuth": 229.468519
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T16:30",
+   "elevation": 26.650741,
+   "azimuth": 273.475999
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T19:30",
+   "elevation": 2.784221,
+   "azimuth": 308.425096
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-06-21T23:30",
+   "elevation": -11.776867,
+   "azimuth": 1.375976
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T05:30",
+   "elevation": 6.914657,
+   "azimuth": 87.798561
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T08:30",
+   "elevation": 31.192972,
+   "azimuth": 127.976092
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T11:30",
+   "elevation": 42.006057,
+   "azimuth": 182.983243
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T13:30",
+   "elevation": 35.517361,
+   "azimuth": 220.603034
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T16:30",
+   "elevation": 12.84429,
+   "azimuth": 263.443213
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T19:30",
+   "elevation": -12.150951,
+   "azimuth": 300.783965
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-05T23:30",
+   "elevation": -28.556857,
+   "azimuth": 2.57172
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T05:30",
+   "elevation": 2.750587,
+   "azimuth": 92.487907
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T08:30",
+   "elevation": 26.338097,
+   "azimuth": 132.488233
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T11:30",
+   "elevation": 35.854057,
+   "azimuth": 184.49426
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T13:30",
+   "elevation": 29.327551,
+   "azimuth": 219.459155
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T16:30",
+   "elevation": 7.03292,
+   "azimuth": 261.06118
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T19:30",
+   "elevation": -18.141947,
+   "azimuth": 298.870618
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-09-21T23:30",
+   "elevation": -34.614865,
+   "azimuth": 4.479801
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T05:30",
+   "elevation": -15.664702,
+   "azimuth": 106.673556
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T08:30",
+   "elevation": 5.392558,
+   "azimuth": 142.735279
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T11:30",
+   "elevation": 12.770764,
+   "azimuth": 184.09065
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T13:30",
+   "elevation": 7.446811,
+   "azimuth": 211.710897
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T16:30",
+   "elevation": -12.243842,
+   "azimuth": 248.386388
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T19:30",
+   "elevation": -37.709504,
+   "azimuth": 285.065788
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-05T23:30",
+   "elevation": -57.484653,
+   "azimuth": 7.343321
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T05:30",
+   "elevation": -17.574813,
+   "azimuth": 105.943215
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T08:30",
+   "elevation": 3.72836,
+   "azimuth": 141.572411
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T11:30",
+   "elevation": 11.755047,
+   "azimuth": 182.301452
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T13:30",
+   "elevation": 6.984858,
+   "azimuth": 209.730873
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T16:30",
+   "elevation": -12.109894,
+   "azimuth": 246.332757
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T19:30",
+   "elevation": -37.486867,
+   "azimuth": 282.549616
+  },
+  {
+   "ort": "Flensburg",
+   "lat": 54.78,
+   "lon": 9.43,
+   "utc": "2019-12-21T23:30",
+   "elevation": -58.60633,
+   "azimuth": 4.218243
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T05:30",
+   "elevation": -16.280162,
+   "azimuth": 105.957108
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T08:30",
+   "elevation": 9.095336,
+   "azimuth": 138.954582
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T11:30",
+   "elevation": 19.72567,
+   "azimuth": 180.354544
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T13:30",
+   "elevation": 14.622827,
+   "azimuth": 208.824369
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T16:30",
+   "elevation": -7.270266,
+   "azimuth": 244.218862
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T19:30",
+   "elevation": -36.71064,
+   "azimuth": 276.162578
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-05T23:30",
+   "elevation": -64.893984,
+   "azimuth": 0.665245
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T05:30",
+   "elevation": -15.344436,
+   "azimuth": 102.972394
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T08:30",
+   "elevation": 10.770191,
+   "azimuth": 136.390468
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T11:30",
+   "elevation": 22.424898,
+   "azimuth": 178.854255
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T13:30",
+   "elevation": 17.649133,
+   "azimuth": 208.452577
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T16:30",
+   "elevation": -4.303013,
+   "azimuth": 244.959513
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T19:30",
+   "elevation": -33.814545,
+   "azimuth": 277.400829
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-01-21T23:30",
+   "elevation": -62.118443,
+   "azimuth": 357.663546
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T05:30",
+   "elevation": -5.374077,
+   "azimuth": 93.25885
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T08:30",
+   "elevation": 22.622123,
+   "azimuth": 128.950006
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T11:30",
+   "elevation": 36.263325,
+   "azimuth": 178.508868
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T13:30",
+   "elevation": 30.615233,
+   "azimuth": 213.822359
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T16:30",
+   "elevation": 6.301499,
+   "azimuth": 253.921827
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T19:30",
+   "elevation": -23.534587,
+   "azimuth": 288.087436
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-05T23:30",
+   "elevation": -48.200109,
+   "azimuth": 358.237409
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T05:30",
+   "elevation": -0.016573,
+   "azimuth": 89.8003
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T08:30",
+   "elevation": 28.504564,
+   "azimuth": 126.222087
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T11:30",
+   "elevation": 42.560837,
+   "azimuth": 179.811994
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T13:30",
+   "elevation": 35.968023,
+   "azimuth": 217.975277
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T16:30",
+   "elevation": 10.346978,
+   "azimuth": 258.90821
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T19:30",
+   "elevation": -19.333555,
+   "azimuth": 293.248785
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-03-21T23:30",
+   "elevation": -41.921542,
+   "azimuth": 359.864125
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T05:30",
+   "elevation": 17.786936,
+   "azimuth": 75.824959
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T08:30",
+   "elevation": 47.617504,
+   "azimuth": 111.027756
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T11:30",
+   "elevation": 64.824352,
+   "azimuth": 184.481014
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T13:30",
+   "elevation": 54.156095,
+   "azimuth": 236.841439
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T16:30",
+   "elevation": 25.019724,
+   "azimuth": 276.685388
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T19:30",
+   "elevation": -2.652154,
+   "azimuth": 308.4181
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-05T23:30",
+   "elevation": -19.724418,
+   "azimuth": 2.000531
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T05:30",
+   "elevation": 17.909124,
+   "azimuth": 74.5822
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T08:30",
+   "elevation": 47.762855,
+   "azimuth": 109.288907
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T11:30",
+   "elevation": 65.754204,
+   "azimuth": 182.783106
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T13:30",
+   "elevation": 55.318163,
+   "azimuth": 236.750868
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T16:30",
+   "elevation": 26.167396,
+   "azimuth": 276.814702
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T19:30",
+   "elevation": -1.515018,
+   "azimuth": 308.293066
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-06-21T23:30",
+   "elevation": -18.898497,
+   "azimuth": 1.181324
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T05:30",
+   "elevation": 6.42024,
+   "azimuth": 86.771411
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T08:30",
+   "elevation": 35.252849,
+   "azimuth": 123.939948
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T11:30",
+   "elevation": 49.124737,
+   "azimuth": 183.008203
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T13:30",
+   "elevation": 40.890786,
+   "azimuth": 224.097255
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T16:30",
+   "elevation": 13.723238,
+   "azimuth": 264.919016
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T19:30",
+   "elevation": -15.569588,
+   "azimuth": 299.044931
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-05T23:30",
+   "elevation": -35.676683,
+   "azimuth": 2.475088
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T05:30",
+   "elevation": 2.869376,
+   "azimuth": 91.942382
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T08:30",
+   "elevation": 30.885802,
+   "azimuth": 129.296578
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T11:30",
+   "elevation": 42.964174,
+   "azimuth": 184.636798
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T13:30",
+   "elevation": 34.825683,
+   "azimuth": 222.10853
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T16:30",
+   "elevation": 8.249809,
+   "azimuth": 261.808897
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T19:30",
+   "elevation": -21.308694,
+   "azimuth": 296.38469
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-09-21T23:30",
+   "elevation": -41.724765,
+   "azimuth": 4.605419
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T05:30",
+   "elevation": -13.673866,
+   "azimuth": 108.270505
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T08:30",
+   "elevation": 10.934435,
+   "azimuth": 141.896825
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T11:30",
+   "elevation": 19.884184,
+   "azimuth": 183.996827
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T13:30",
+   "elevation": 13.573252,
+   "azimuth": 212.191011
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T16:30",
+   "elevation": -9.389891,
+   "azimuth": 246.942834
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T19:30",
+   "elevation": -39.063481,
+   "azimuth": 279.322141
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-05T23:30",
+   "elevation": -64.557606,
+   "azimuth": 8.659312
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T05:30",
+   "elevation": -15.655928,
+   "azimuth": 107.79716
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T08:30",
+   "elevation": 9.183253,
+   "azimuth": 140.857792
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T11:30",
+   "elevation": 18.875841,
+   "azimuth": 182.138894
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T13:30",
+   "elevation": 13.234954,
+   "azimuth": 210.14592
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T16:30",
+   "elevation": -9.026511,
+   "azimuth": 244.938194
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T19:30",
+   "elevation": -38.5339,
+   "azimuth": 276.839536
+  },
+  {
+   "ort": "Konstanz",
+   "lat": 47.66,
+   "lon": 9.18,
+   "utc": "2019-12-21T23:30",
+   "elevation": -65.716557,
+   "azimuth": 4.786515
+  }
+ ]
+}

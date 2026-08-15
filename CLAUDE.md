@@ -70,6 +70,8 @@ und die History-Explosion bei Datenupdates.
 | Skill | Wofür |
 |---|---|
 | `design-system` | Farben, Typografie, Abstände, Energiefluss-Semantik, Zahlendarstellung |
+| `ux-patterns` | Ablauf ohne Wizard, Detailstufen, Zustände, Variantenvergleich, Steckbrief |
+| `ergebnis-visualisierung` | Welche Darstellung welche Frage beantwortet, Regeln gegen Irreführung |
 | `frontend-stack` | React/TypeScript-Konventionen, Branded Types für Einheiten, Worker, Tests |
 | `simulation-engine` | Numerik, Determinismus, Energieerhaltung, Golden Tests |
 | `geodata-pipeline` | CityGML, Koordinatensysteme, PMTiles, Rate Limits |

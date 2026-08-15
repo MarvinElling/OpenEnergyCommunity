@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lokal geladene LoD2-Kacheln. Nie einchecken — der bayerische Rohbestand
+# umfasst 141,75 GB, einzelne Kacheln bis 161 MB.
+/kacheln/
+
+# Node
+node_modules/
+.pnpm-store/
+dist/
+*.tsbuildinfo

@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+  - 'data-pipeline'
+# Installationsskripte sind grundsätzlich gesperrt und werden einzeln freigegeben.
+# esbuild lädt in seinem postinstall die plattformspezifische Binärdatei nach und
+# funktioniert ohne diesen Schritt nicht. Nur Testwerkzeug, nicht im Auslieferungsbundle.
+allowBuilds:
+  esbuild: true
