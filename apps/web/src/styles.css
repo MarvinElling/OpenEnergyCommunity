@@ -681,3 +681,12 @@ a {
 .chart__details[open] {
   overflow-x: auto;
 }
+
+.warnung {
+  font-size: 12px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--warning);
+  background: var(--bg-subtle);
+  color: var(--fg-muted);
+  margin: 0 0 12px;
+}

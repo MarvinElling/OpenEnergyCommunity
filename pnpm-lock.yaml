@@ -26,6 +26,9 @@ importers:
       '@oec/battery':
         specifier: workspace:*
         version: link:../../packages/battery
+      '@oec/finance':
+        specifier: workspace:*
+        version: link:../../packages/finance
       '@oec/geo':
         specifier: workspace:*
         version: link:../../packages/geo
@@ -35,6 +38,9 @@ importers:
       '@oec/pv':
         specifier: workspace:*
         version: link:../../packages/pv
+      '@oec/regulatory':
+        specifier: workspace:*
+        version: link:../../packages/regulatory
       '@oec/units':
         specifier: workspace:*
         version: link:../../packages/units

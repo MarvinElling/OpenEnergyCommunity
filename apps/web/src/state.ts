@@ -14,9 +14,20 @@ import {
   type EnergySummary,
   summarise,
 } from '@oec/battery';
+import {
+  type CashFlowResult,
+  debtServiceCoverage,
+  type IrrResult,
+  internalRateOfReturn,
+  levelisedCost,
+  netPresentValue,
+  paybackPeriod,
+  projectCashFlow,
+} from '@oec/finance';
 import { hourlyProfile, type ProfileCode } from '@oec/load';
 import { monthOfHour } from '@oec/pv';
-import { kW, kWh, ratio } from '@oec/units';
+import { compareModels, type ModelRevenue, type OperatorModel } from '@oec/regulatory';
+import { kW, kWh, kWp, rate, ratio } from '@oec/units';
 import { z } from 'zod';
 import { create } from 'zustand';
 import { type PackRequest, type PackResult, packAll } from './packingClient.ts';
@@ -37,6 +48,40 @@ export interface ConsumptionSettings {
   /** Einspeisegrenze in kW; null bedeutet keine Begrenzung. */
   readonly exportLimitKW: number | null;
 }
+
+/**
+ * Wirtschaftliche Annahmen. Alle Werte sind **Marktschätzungen**, keine Rechtsgrößen —
+ * die Vorgaben stammen aus üblichen Größenordnungen für Gewerbeanlagen und sind vom
+ * Nutzer zu überschreiben, sobald ein Angebot vorliegt.
+ */
+export interface EconomicsSettings {
+  readonly model: OperatorModel;
+  /** Inbetriebnahme, bestimmt Vergütungssatz und Degressionsschritte. */
+  readonly commissioning: string;
+  /** Verhandelter Lieferpreis an den Dachnutzer, ct/kWh ohne Umsatzsteuer. */
+  readonly supplyPriceCt: number;
+  /** Räumlicher Zusammenhang — entscheidet über die Stromsteuerbefreiung. */
+  readonly spatialProximity: boolean;
+  readonly pvCostPerKWp: number;
+  readonly equityShare: number;
+  readonly equityRate: number;
+  readonly loanRate: number;
+  readonly loanYears: number;
+  readonly discountRate: number;
+}
+
+export const DEFAULT_ECONOMICS: EconomicsSettings = {
+  model: 'ueberschusseinspeisung',
+  commissioning: '2026-08-01',
+  supplyPriceCt: 22,
+  spatialProximity: true,
+  pvCostPerKWp: 900,
+  equityShare: 0.4,
+  equityRate: 0.025,
+  loanRate: 0.04,
+  loanYears: 15,
+  discountRate: 0.03,
+};
 
 export const DEFAULT_CONSUMPTION: ConsumptionSettings = {
   profile: 'G25',
@@ -128,6 +173,8 @@ interface AppState {
 
   readonly consumption: ConsumptionSettings;
   setConsumption(patch: Partial<ConsumptionSettings>): void;
+  readonly economics: EconomicsSettings;
+  setEconomics(patch: Partial<EconomicsSettings>): void;
 
   toggle(id: string): void;
   focusOn(id: string | null): void;
@@ -150,9 +197,14 @@ export const useStore = create<AppState>()((set, get) => ({
   packingStatus: 'ruht',
   packingProgress: 0,
   consumption: DEFAULT_CONSUMPTION,
+  economics: DEFAULT_ECONOMICS,
 
   setConsumption(patch: Partial<ConsumptionSettings>): void {
     set({ consumption: { ...get().consumption, ...patch } });
+  },
+
+  setEconomics(patch: Partial<EconomicsSettings>): void {
+    set({ economics: { ...get().economics, ...patch } });
   },
 
   focusOn(id: string | null): void {
@@ -347,5 +399,123 @@ export function computeFlows(
   return {
     summary: summarise(flows, battery),
     monthly: { direct, charge, exported, curtailed },
+  };
+}
+
+export interface EconomicsResult {
+  readonly revenue: ModelRevenue;
+  readonly cashFlow: CashFlowResult;
+  readonly totalCapitalIrr: IrrResult;
+  readonly equityIrr: IrrResult;
+  readonly npv: number;
+  readonly payback: number | null;
+  readonly lcoeCt: number;
+  readonly dscrMin: number;
+  readonly dscrMinYear: number;
+  /** Was die Rechnung nicht enthält. Gehört sichtbar an die Ausgabe. */
+  readonly nichtEnthalten: readonly string[];
+}
+
+/**
+ * Wirtschaftlichkeit für die aktuelle Auswahl.
+ *
+ * Läuft auf dem Hauptthread: 25 Jahreszeilen und eine Nullstellensuche kosten
+ * Bruchteile einer Millisekunde. Die teuren Schritte — Belegung, Verschattung, Ertrag —
+ * sind längst erledigt.
+ *
+ * ⚠️ Die Kostenannahmen sind Marktschätzungen, keine Rechtsgrößen. Nur EEG-Vergütung
+ * und Stromsteuer stammen aus belegten Primärquellen.
+ */
+export function computeEconomics(
+  capacityKWp: number,
+  flows: { generationKWh: number; selfUsedKWh: number; exportedKWh: number },
+  settings: EconomicsSettings,
+): EconomicsResult | null {
+  if (capacityKWp <= 0 || flows.generationKWh <= 0) return null;
+
+  const [revenue] = compareModels(
+    kWp(capacityKWp),
+    settings.commissioning,
+    {
+      generation: kWh(flows.generationKWh),
+      selfUsed: kWh(flows.selfUsedKWh),
+      exported: kWh(flows.exportedKWh),
+    },
+    {
+      priceCtPerKWh: settings.supplyPriceCt,
+      spatialProximity: settings.spatialProximity,
+    },
+  ).filter((r) => r.model === settings.model);
+  if (revenue === undefined) return null;
+
+  const capex = capacityKWp * settings.pvCostPerKWp + 6000 + 3000;
+  const cashFlow = projectCashFlow({
+    capacity: kWp(capacityKWp),
+    batteryKWh: kWh(0),
+    years: 25,
+    generationFirstYear: kWh(flows.generationKWh),
+    degradationRate: rate(0.005),
+    revenue: {
+      feedInFirstYear: revenue.feedIn,
+      directSupplyFirstYear: revenue.directSupply,
+      supplyEscalationRate: rate(0.02),
+      feedInYears: 20,
+      postSupportCtPerKWh: 0,
+      exportedFirstYearKWh: flows.exportedKWh,
+    },
+    costs: {
+      pvPerKWp: settings.pvCostPerKWp,
+      batteryPerKWh: 0,
+      gridConnection: 6000,
+      planning: 3000,
+    },
+    opex: {
+      fixedPerYear: 1200,
+      perKWpPerYear: 8,
+      roofRentPerYear: 1500,
+      escalationRate: rate(0.02),
+    },
+    replacements: [{ year: 15, amount: 12_000, label: 'Wechselrichtertausch' }],
+    financing: [
+      {
+        label: 'Genossenschaftsanteile',
+        amount: capex * settings.equityShare,
+        interestRate: rate(settings.equityRate),
+        termYears: 25,
+        repayment: 'keine',
+      },
+      {
+        label: 'Bankdarlehen',
+        amount: capex * (1 - settings.equityShare),
+        interestRate: rate(settings.loanRate),
+        termYears: settings.loanYears,
+        repayment: 'annuitaet',
+      },
+    ],
+  });
+
+  // Ersatzinvestitionen bleiben im Nenner: Die Aussage lautet dann, ob der Kapitaldienst
+  // im Tauschjahr aus dem laufenden Cashflow zu bestreiten ist. Siehe @oec/finance.
+  const dscr = debtServiceCoverage(
+    cashFlow.rows.map((r) => r.ebitda - r.replacement),
+    cashFlow.rows.map((r) => r.debtService),
+  );
+
+  return {
+    revenue,
+    cashFlow,
+    totalCapitalIrr: internalRateOfReturn(cashFlow.totalCapitalFlow),
+    equityIrr: internalRateOfReturn(cashFlow.equityFlow),
+    npv: netPresentValue(cashFlow.totalCapitalFlow, settings.discountRate),
+    payback: paybackPeriod(cashFlow.totalCapitalFlow),
+    lcoeCt:
+      levelisedCost(
+        cashFlow.costSeries,
+        cashFlow.generationSeries,
+        settings.discountRate,
+      ) * 100,
+    dscrMin: dscr.minimum,
+    dscrMinYear: dscr.minimumYear,
+    nichtEnthalten: revenue.nichtEnthalten,
   };
 }

@@ -31,11 +31,20 @@ export const formatPower = (kWp: number): string =>
 
 export const formatCount = (n: number): string => int.format(n);
 
+/** Dezimalzahl, deutsch formatiert. Nachkommastellen nach Bedarf der Kennzahl. */
+export const formatDecimal = (n: number, digits = 1): string => nf(digits).format(n);
+
 /** Energiemenge mit passender Einheit. Über 1 GWh wird kWh unlesbar. */
 export function formatEnergy(kWh: number): string {
   if (kWh >= 1_000_000) return `${one.format(kWh / 1_000_000)}${NARROW_NBSP}GWh`;
   if (kWh >= 10_000) return `${int.format(kWh / 1000)}${NARROW_NBSP}MWh`;
   return `${int.format(kWh)}${NARROW_NBSP}kWh`;
+}
+
+/** Geldbetrag. Über zehntausend Euro ohne Nachkommastellen — mehr täuscht Genauigkeit vor. */
+export function formatEuro(value: number): string {
+  const digits = Math.abs(value) >= 10_000 ? 0 : 2;
+  return `${nf(digits).format(value)}${NARROW_NBSP}€`;
 }
 
 export const formatPercent = (fraction: number): string =>

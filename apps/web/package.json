@@ -11,9 +11,11 @@
   },
   "dependencies": {
     "@oec/battery": "workspace:*",
+    "@oec/finance": "workspace:*",
     "@oec/geo": "workspace:*",
     "@oec/load": "workspace:*",
     "@oec/pv": "workspace:*",
+    "@oec/regulatory": "workspace:*",
     "@oec/units": "workspace:*",
     "comlink": "^4.4.0",
     "maplibre-gl": "^5.0.0",

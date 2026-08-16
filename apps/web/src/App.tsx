@@ -12,19 +12,22 @@ import { deg, estimateCapacityTotal, squareMetre } from '@oec/geo';
 import { availableProfiles } from '@oec/load';
 import type { JSX } from 'react';
 import { useEffect, useMemo } from 'react';
+import { CashFlowChart } from './charts/CashFlowChart.tsx';
 import { EnergyFlow } from './charts/EnergyFlow.tsx';
 import { MonthlyChart } from './charts/MonthlyChart.tsx';
 import {
   formatArea,
   formatCount,
   formatDate,
+  formatDecimal,
   formatEnergy,
+  formatEuro,
   formatPercent,
   formatPower,
   formatTilt,
 } from './format.ts';
 import { RoofMap } from './RoofMap.tsx';
-import { computeFlows, type RoofFeature, useStore } from './state.ts';
+import { computeEconomics, computeFlows, type RoofFeature, useStore } from './state.ts';
 
 const PROFILES = availableProfiles();
 
@@ -120,6 +123,8 @@ export function App(): JSX.Element {
   const selectBuildingOf = useStore((s) => s.selectBuildingOf);
   const consumption = useStore((s) => s.consumption);
   const setConsumption = useStore((s) => s.setConsumption);
+  const economics = useStore((s) => s.economics);
+  const setEconomics = useStore((s) => s.setEconomics);
 
   /*
    * Ergebnis sofort sichtbar: geeignete Flächen sind vorausgewählt, und die Karte zeigt
@@ -196,6 +201,19 @@ export function App(): JSX.Element {
     if (packingStatus !== 'fertig') return null;
     return computeFlows(packing, selected, consumption);
   }, [packing, selected, consumption, packingStatus]);
+
+  const wirtschaft = useMemo(() => {
+    if (flows === null || summary.isEstimate) return null;
+    return computeEconomics(
+      summary.capacity,
+      {
+        generationKWh: flows.summary.generationKWh,
+        selfUsedKWh: flows.summary.directUseKWh + flows.summary.batteryDischargeKWh,
+        exportedKWh: flows.summary.gridExportKWh,
+      },
+      economics,
+    );
+  }, [flows, summary.capacity, summary.isEstimate, economics]);
 
   const oldestOverall = useMemo(() => {
     const dates = planes
@@ -483,6 +501,113 @@ export function App(): JSX.Element {
               exported={flows.monthly.exported}
               curtailed={flows.monthly.curtailed}
             />
+            {wirtschaft === null ? null : (
+              <>
+                <h2 style={{ marginBottom: 10 }}>Wirtschaftlichkeit</h2>
+
+                <div className="field">
+                  <label className="field__label" htmlFor="lieferpreis">
+                    Lieferpreis an den Dachnutzer
+                    <span className="field__value">
+                      {economics.supplyPriceCt.toLocaleString('de-DE')} ct/kWh
+                    </span>
+                  </label>
+                  <input
+                    id="lieferpreis"
+                    type="range"
+                    min={0}
+                    max={40}
+                    step={1}
+                    value={economics.supplyPriceCt}
+                    onChange={(event) => {
+                      setEconomics({ supplyPriceCt: Number(event.target.value) });
+                    }}
+                  />
+                </div>
+
+                <div className="field">
+                  <label className="field__label" htmlFor="ekquote">
+                    Eigenkapitalquote
+                    <span className="field__value">
+                      {Math.round(economics.equityShare * 100)} %
+                    </span>
+                  </label>
+                  <input
+                    id="ekquote"
+                    type="range"
+                    min={10}
+                    max={100}
+                    step={5}
+                    value={Math.round(economics.equityShare * 100)}
+                    onChange={(event) => {
+                      setEconomics({ equityShare: Number(event.target.value) / 100 });
+                    }}
+                  />
+                </div>
+
+                <div className="stats" style={{ borderTop: '1px solid var(--border)' }}>
+                  <Stat
+                    label="Rendite Gesamtkapital"
+                    value={
+                      wirtschaft.totalCapitalIrr.rate === null
+                        ? 'nicht eindeutig'
+                        : formatPercent(wirtschaft.totalCapitalIrr.rate)
+                    }
+                    hint={
+                      wirtschaft.totalCapitalIrr.rate === null
+                        ? wirtschaft.totalCapitalIrr.erklaerung
+                        : `Kapitalwert bei ${formatPercent(economics.discountRate)}: ${formatEuro(wirtschaft.npv)}`
+                    }
+                  />
+                  <Stat
+                    label="Rendite Eigenkapital"
+                    value={
+                      wirtschaft.equityIrr.rate === null
+                        ? 'nicht eindeutig'
+                        : formatPercent(wirtschaft.equityIrr.rate)
+                    }
+                    hint={`${Math.round(economics.equityShare * 100)} % Anteile`}
+                  />
+                  <Stat
+                    label="Amortisation"
+                    value={
+                      wirtschaft.payback === null
+                        ? 'über 25 Jahre'
+                        : `${formatDecimal(wirtschaft.payback)} Jahre`
+                    }
+                    hint="undiskontiert"
+                  />
+                  <Stat
+                    label="Gestehungskosten"
+                    value={`${formatDecimal(wirtschaft.lcoeCt)} ct`}
+                    hint="je kWh"
+                  />
+                </div>
+
+                <CashFlowChart
+                  flow={wirtschaft.cashFlow.totalCapitalFlow}
+                  events={[{ year: 15, label: 'Wechselrichter' }]}
+                  paybackYear={wirtschaft.payback}
+                />
+
+                {wirtschaft.dscrMin < 1 ? (
+                  <p className="warnung">
+                    Im Jahr {wirtschaft.dscrMinYear} deckt der operative Überschuss den
+                    Kapitaldienst nicht ({formatDecimal(wirtschaft.dscrMin, 2)}). Für die
+                    Ersatzinvestition braucht es eine Rücklage — aus dem laufenden
+                    Cashflow ist sie nicht zu bestreiten.
+                  </p>
+                ) : null}
+
+                <p style={{ fontSize: 12, color: 'var(--fg-subtle)' }}>
+                  Nur EEG-Vergütung und Stromsteuer stammen aus belegten Primärquellen;
+                  Kosten und Finanzierungssätze sind Marktschätzungen. Nicht enthalten:{' '}
+                  {wirtschaft.nichtEnthalten.join(', ')}. Modellrechnung, keine Rechts-,
+                  Steuer- oder Anlageberatung.
+                </p>
+              </>
+            )}
+
             <p style={{ fontSize: 12, color: 'var(--fg-subtle)' }}>
               Verbrauch aus einem Standardlastprofil — einem geglätteten Mittelwert über
               viele Abnehmer. Für ein einzelnes Gebäude überschätzt das die
