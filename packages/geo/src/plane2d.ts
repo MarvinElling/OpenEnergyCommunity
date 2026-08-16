@@ -136,7 +136,7 @@ function segmentsIntersect(a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean {
   const d2 = orientation(c, d, b);
   const d3 = orientation(a, b, c);
   const d4 = orientation(a, b, d);
-  return ((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0));
+  return d1 > 0 !== d2 > 0 && d3 > 0 !== d4 > 0;
 }
 
 /** Kleinster Abstand zweier Strecken. Null, wenn sie sich schneiden. */

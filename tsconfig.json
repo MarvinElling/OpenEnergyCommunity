@@ -4,5 +4,10 @@
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["packages/*/src", "packages/*/test", "data-pipeline/src", "data-pipeline/test"]
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "data-pipeline/src",
+    "data-pipeline/test"
+  ]
 }

@@ -46,10 +46,11 @@ Gemessen, nicht angenommen. Details und Messprotokoll in [KONZEPT.md](KONZEPT.md
 
 ```
 apps/web/              React + TypeScript + Vite + MapLibre + PMTiles
+packages/units/        Physikalische Einheiten als Branded Types — Grundlage aller Pakete
 packages/geo/          Dachflächen, Modul-Packing, Nahhorizont
 packages/pv/           Einstrahlung, POA, Temperatur, DC→AC, Degradation
-packages/load/         Lastprofile, Aggregation
-packages/battery/      Speicher-Dispatch
+packages/load/         BDEW-Lastprofile, Feiertage, Lastgang-Import
+packages/battery/      Speicher-Dispatch, Energieflüsse, Eigenverbrauch und Autarkie
 packages/regulatory/   Regelwerk als versionierte JSON-Daten
 packages/finance/      Cashflow, Finanzierungswasserfall, IRR/NPV/DSCR
 packages/optimizer/    Sweep kWp × kWh im Web Worker

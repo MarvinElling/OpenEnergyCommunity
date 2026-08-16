@@ -31,6 +31,16 @@ export const formatPower = (kWp: number): string =>
 
 export const formatCount = (n: number): string => int.format(n);
 
+/** Energiemenge mit passender Einheit. Über 1 GWh wird kWh unlesbar. */
+export function formatEnergy(kWh: number): string {
+  if (kWh >= 1_000_000) return `${one.format(kWh / 1_000_000)}${NARROW_NBSP}GWh`;
+  if (kWh >= 10_000) return `${int.format(kWh / 1000)}${NARROW_NBSP}MWh`;
+  return `${int.format(kWh)}${NARROW_NBSP}kWh`;
+}
+
+export const formatPercent = (fraction: number): string =>
+  `${one.format(fraction * 100)}${NARROW_NBSP}%`;
+
 /** Datum aus den Quelldaten (ISO) für die Anzeige. */
 export function formatDate(iso: string | null): string {
   if (iso === null) return 'unbekannt';

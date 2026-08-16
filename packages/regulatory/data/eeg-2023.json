@@ -1,0 +1,68 @@
+{
+  "gesetz": "EEG 2023",
+  "stand": "2026-08-16",
+  "tarife": [
+    {
+      "id": "eeg48-2-gebaeude-ueberschuss",
+      "bezeichnung": "Anzulegender Wert, Gebäudeanlage, Überschusseinspeisung",
+      "fundstelle": "EEG 2023 § 48 Absatz 2",
+      "quelle_url": "https://www.gesetze-im-internet.de/eeg_2014/__48.html",
+      "abgerufen_am": "2026-08-16",
+      "gueltig_ab": "2023-01-01",
+      "gueltig_bis": null,
+      "anmerkung": "Grundwerte vor Degression nach § 49. ⚠️ Die dritte Stufe (7,64) liegt über der zweiten (7,43). Das steht so im Gesetzestext und wurde nicht stillschweigend geglättet — vor produktivem Einsatz von einem Menschen gegenprüfen.",
+      "stufen": [
+        { "bis_kw": 10, "ct_pro_kwh": 8.51 },
+        { "bis_kw": 40, "ct_pro_kwh": 7.43 },
+        { "bis_kw": 1000, "ct_pro_kwh": 7.64 }
+      ]
+    },
+    {
+      "id": "eeg48-2a-volleinspeisung-zuschlag",
+      "bezeichnung": "Zuschlag bei Volleinspeisung",
+      "fundstelle": "EEG 2023 § 48 Absatz 2a",
+      "quelle_url": "https://www.gesetze-im-internet.de/eeg_2014/__48.html",
+      "abgerufen_am": "2026-08-16",
+      "gueltig_ab": "2023-01-01",
+      "gueltig_bis": null,
+      "anmerkung": "Erhöht den anzulegenden Wert nach Absatz 2. Setzt voraus, dass der Betreiber die Volleinspeisung dem Netzbetreiber vor Inbetriebnahme beziehungsweise vor dem 1. Dezember des Vorjahres in Textform mitteilt. Andere Stufengrenzen als Absatz 2.",
+      "stufen": [
+        { "bis_kw": 10, "ct_pro_kwh": 4.8 },
+        { "bis_kw": 40, "ct_pro_kwh": 3.8 },
+        { "bis_kw": 100, "ct_pro_kwh": 5.1 },
+        { "bis_kw": 400, "ct_pro_kwh": 3.2 },
+        { "bis_kw": 1000, "ct_pro_kwh": 1.9 }
+      ]
+    }
+  ],
+  "degressionen": [
+    {
+      "id": "eeg49-solar",
+      "bezeichnung": "Halbjährliche Absenkung der anzulegenden Werte für Solarstrom",
+      "fundstelle": "EEG 2023 § 49",
+      "quelle_url": "https://www.gesetze-im-internet.de/eeg_2014/__49.html",
+      "abgerufen_am": "2026-08-16",
+      "gueltig_ab": "2024-02-01",
+      "gueltig_bis": null,
+      "anmerkung": "Wortlaut: Absenkung ab dem 1. Februar 2024 und sodann alle sechs Monate um 1 Prozent, gerundet auf zwei Nachkommastellen; für die jeweils nächste Anpassung sind die ungerundeten Werte zugrunde zu legen.",
+      "beginn": "2024-02-01",
+      "intervall_monate": 6,
+      "schritt_anteil": 0.01,
+      "rundung_stellen": 2,
+      "auf_ungerundetem_wert": true
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "eeg53-1-2-solar-abschlag",
+      "bezeichnung": "Abschlag auf den anzulegenden Wert bei Einspeisevergütung",
+      "fundstelle": "EEG 2023 § 53 Absatz 1 Nummer 2",
+      "quelle_url": "https://www.gesetze-im-internet.de/eeg_2014/__53.html",
+      "abgerufen_am": "2026-08-16",
+      "gueltig_ab": "2023-01-01",
+      "gueltig_bis": null,
+      "anmerkung": "Gilt nur bei Inanspruchnahme der Einspeisevergütung, nicht in der Direktvermarktung. Nach § 23 Absatz 3 Nummer 4 in der dortigen Reihenfolge anzuwenden.",
+      "ct_pro_kwh": -0.4
+    }
+  ]
+}

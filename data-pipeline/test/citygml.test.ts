@@ -100,11 +100,16 @@ describe('parseCityGml', () => {
   });
 
   it('bricht bei fehlerhaftem XML ab, statt ein Teilergebnis zu liefern', async () => {
-    await expect(parseFixture('<CityModel><bldg:Building></CityModel>')).rejects.toThrow();
+    await expect(
+      parseFixture('<CityModel><bldg:Building></CityModel>'),
+    ).rejects.toThrow();
   });
 
   it('bricht bei einer posList ab, die nicht durch drei teilbar ist', async () => {
-    const broken = FIXTURE.replace('0 0 0\n                           10 0 0', '0 0 0 10 0');
+    const broken = FIXTURE.replace(
+      '0 0 0\n                           10 0 0',
+      '0 0 0 10 0',
+    );
     await expect(parseFixture(broken)).rejects.toThrow(/nicht durch 3 teilbar/);
   });
 });
@@ -128,7 +133,7 @@ describe('createExtractor', () => {
   it('bestätigt die Fläche gegen das Attribut Flaeche', async () => {
     const surfaces = await parseFixture(FIXTURE);
     const extractor = createExtractor();
-    surfaces.forEach((s) => extractor.add(s));
+    for (const surface of surfaces) extractor.add(surface);
     const report = extractor.report();
     expect(report.areaChecked).toBe(1);
     expect(report.areaCheckFailed).toBe(0);
@@ -157,7 +162,7 @@ describe('validateReport', () => {
     );
     const surfaces = await parseFixture(steil);
     const extractor = createExtractor();
-    surfaces.forEach((s) => extractor.add(s));
+    for (const surface of surfaces) extractor.add(surface);
     expect(validateReport(extractor.report()).join(' ')).toMatch(/außerhalb von 15–50/);
   });
 });

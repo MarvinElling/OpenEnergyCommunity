@@ -88,7 +88,10 @@ describe('packRoofPlane auf einem Schrägdach', () => {
   });
 
   it('rechnet Leistung und Belegungsgrad passend zur Modulzahl', () => {
-    expect(result.capacity).toBeCloseTo((result.count * DEFAULT_MODULE.powerWp) / 1000, 9);
+    expect(result.capacity).toBeCloseTo(
+      (result.count * DEFAULT_MODULE.powerWp) / 1000,
+      9,
+    );
     expect(result.coveredArea).toBeCloseTo(
       result.count * DEFAULT_MODULE.widthM * DEFAULT_MODULE.lengthM,
       9,

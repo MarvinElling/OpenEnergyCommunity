@@ -10,7 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@oec/battery": "workspace:*",
     "@oec/geo": "workspace:*",
+    "@oec/load": "workspace:*",
+    "@oec/pv": "workspace:*",
+    "@oec/units": "workspace:*",
     "comlink": "^4.4.0",
     "maplibre-gl": "^5.0.0",
     "react": "^19.0.0",

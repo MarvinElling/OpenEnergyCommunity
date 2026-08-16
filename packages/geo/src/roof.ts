@@ -113,10 +113,7 @@ export interface AreaCrossCheck {
   readonly relativeDeviation: number;
 }
 
-export function crossCheckArea(
-  computed: SquareMetre,
-  supplied: number,
-): AreaCrossCheck {
+export function crossCheckArea(computed: SquareMetre, supplied: number): AreaCrossCheck {
   if (supplied <= 0) {
     return { agrees: false, relativeDeviation: Number.POSITIVE_INFINITY };
   }

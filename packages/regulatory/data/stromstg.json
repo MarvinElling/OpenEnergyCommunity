@@ -1,0 +1,23 @@
+{
+  "gesetz": "StromStG",
+  "stand": "2026-08-16",
+  "steuern": [
+    {
+      "id": "stromstg3-steuertarif",
+      "bezeichnung": "Stromsteuer",
+      "fundstelle": "StromStG § 3",
+      "quelle_url": "https://www.gesetze-im-internet.de/stromstg/__3.html",
+      "abgerufen_am": "2026-08-16",
+      "gueltig_ab": "2000-01-01",
+      "gueltig_bis": null,
+      "anmerkung": "Wortlaut: Die Steuer beträgt 20,50 Euro für eine Megawattstunde. Entspricht 2,05 ct/kWh.",
+      "ct_pro_kwh": 2.05,
+      "befreiung": {
+        "fundstelle": "StromStG § 9 Absatz 1 Nummer 3",
+        "max_leistung_kw": 2000,
+        "erfordert_raeumlichen_zusammenhang": true,
+        "anmerkung": "Befreit ist Strom aus Anlagen bis 2 MW ausschließlich aus Sonnenenergie, der (a) vom Betreiber als Eigenerzeuger im räumlichen Zusammenhang selbst verbraucht oder (b) von demjenigen, der die Anlage betreibt oder betreiben lässt, an Letztverbraucher geleistet wird, die den Strom im räumlichen Zusammenhang zur Anlage entnehmen. Buchstabe b deckt die Direktlieferung einer Genossenschaft an den Dachnutzer ab. Ob räumlicher Zusammenhang vorliegt, ist eine Rechtsfrage des Einzelfalls und hier eine Eingabe."
+      }
+    }
+  ]
+}

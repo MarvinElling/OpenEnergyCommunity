@@ -71,7 +71,17 @@ export interface PackingOptions {
   readonly designSunElevationDeg: number;
   /** Ab dieser Neigung gilt ein Dach als geneigt und wird dachparallel belegt. */
   readonly flatThresholdDeg: number;
-  /** Wie fein das Raster verschoben wird, um die beste Lage zu finden. */
+  /**
+   * Wie viele Rasterlagen je Achse durchprobiert werden.
+   *
+   * ⚠️ **Mehr ist nicht besser.** Die Lagen sind gleichmäßig über die Rasterweite
+   * verteilt, und die Menge für n Schritte ist keine Obermenge der für n−1. Gemessen an
+   * 138 realen Dachflächen: 3 Schritte ergeben 4124 Module in 2,0 s, 5 Schritte nur
+   * 4092 in 5,3 s. Die Spanne zwischen 2 und 5 Schritten liegt bei ±2% und damit im
+   * Rauschen gegenüber den übrigen Modellunsicherheiten.
+   *
+   * Wer diesen Wert erhöht, sollte nachmessen statt Verbesserung anzunehmen.
+   */
   readonly gridSearchSteps: number;
 }
 
@@ -97,7 +107,7 @@ export const DEFAULT_PACKING_OPTIONS: PackingOptions = {
   elevationTiltDeg: 15,
   designSunElevationDeg: 18,
   flatThresholdDeg: 5,
-  gridSearchSteps: 5,
+  gridSearchSteps: 3,
 };
 
 /** Ein platziertes Modul, als Rechteck in Dachebenen-Koordinaten. */

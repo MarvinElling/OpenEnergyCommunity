@@ -14,9 +14,15 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
     "extract": "node --experimental-strip-types data-pipeline/src/cli.ts",
     "dev": "pnpm --filter @oec/web dev",
-    "build": "pnpm --filter @oec/web build"
+    "build": "pnpm --filter @oec/web build",
+    "fetch-tmy": "node --experimental-strip-types data-pipeline/src/fetch-tmy.ts",
+    "fetch-loadprofiles": "node --experimental-strip-types data-pipeline/src/fetch-loadprofiles.ts",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.8",
     "@types/node": "^24.0.0",
     "typescript": "^5.8.0",
     "vitest": "^3.0.0"

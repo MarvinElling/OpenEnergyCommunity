@@ -20,7 +20,8 @@ pnpm install
 ## Prüfen
 
 ```bash
-pnpm test         # 150 Tests
+pnpm test         # 340 Tests
+pnpm lint         # Biome: Linter und Formatter
 pnpm typecheck    # TypeScript im strict-Modus, keine Ausgabe = in Ordnung
 ```
 
@@ -82,14 +83,54 @@ pnpm --filter @oec/web dev
 der Karte. Kennzahlen aktualisieren sich sofort — es gibt keinen Rechnen-Knopf und
 keine Schrittfolge.
 
-Im Hintergrund verlegt ein Web Worker die Module: einzeln platziert, mit Randabstand zu
-jeder Dachkante, in der günstigeren von zwei Modullagen, und bei Flachdach mit
-Reihenabstand gegen gegenseitige Verschattung. Auf der Karte sind die verlegten Module
-der ausgewählten Flächen zu sehen.
+Im Hintergrund rechnet ein Web Worker die ganze Kette: Module einzeln platziert mit
+Randabstand zu jeder Dachkante, Horizontprofil aus den Nachbargebäuden, dann 8760
+Stunden Ertrag. Für eine Kachel mit 138 Dachflächen dauert das rund vier Sekunden, mit
+Fortschrittsanzeige. Auf der Karte sind die verlegten Module der ausgewählten Flächen
+zu sehen.
+
+Aufschlussreich ist der Vergleich zweier Hälften desselben Satteldachs: gleich viele
+Module, aber ein Drittel Ertragsunterschied zwischen Südwest und Nordost.
+
+Beim Laden ist das **Gebäude** mit der größten Dachfläche vorausgewählt, nicht die ganze
+Kachel — eine Genossenschaft bewertet ein Dach, nicht ein Dorf. Rechts stehen
+Energieflussdiagramm und Monatsbilanz; Lastprofil, Jahresverbrauch, Speichergröße und
+Einspeisegrenze lassen sich links unmittelbar verstellen.
 
 **Ohne Luftbild-Grundkarte.** Die Lizenzfrage für Kachelbilder ist offen; die
 Dachflächen selbst sind der Inhalt. Eine Grundkarte lässt sich später als zusätzliche
 Quelle einhängen.
+
+## Einstrahlungsdaten holen
+
+```bash
+pnpm fetch-tmy --lat 48.64543 --lon 13.76594 --name thalberg
+```
+
+Holt von PVGIS ein meteorologisches Referenzjahr (8760 Stunden, rund 86 KB) und die
+langjährigen Monatsmittel. Läuft zur Build-Zeit, weil PVGIS keine CORS-Header sendet und
+aus dem Browser nicht erreichbar ist.
+
+**Beide Dateien werden gebraucht.** Ein Referenzjahr setzt sich aus Monaten verschiedener
+realer Jahre zusammen: Für Thalberg stammt der April aus 2007 und liegt 29% über dem
+Mittel von 2005–2020, der März 13% darunter — bei nur 1,5% Abweichung in der
+Jahressumme. Ohne die Korrektur auf die Monatsmittel wäre ein Monatsdiagramm
+irreführend. `scaleToMonthlyMeans` zieht die Monatssummen zurecht und lässt den
+Stundenverlauf unangetastet, der für Eigenverbrauch und Speicher gebraucht wird.
+
+## Lastprofile holen
+
+```bash
+pnpm fetch-loadprofiles
+```
+
+Holt die BDEW-Standardlastprofile der Fassung 2025 (H25 Haushalt, G25 Gewerbe, L25
+Landwirtschaft, P25 Wärmepumpe, S25 Speicherheizung) aus `oemof/oemof-demand` (MIT).
+
+⚠️ **Standardlastprofile sind geglättete Mittelwerte über viele Abnehmer.** Für ein
+einzelnes Gebäude überschätzen sie die Eigenverbrauchsquote systematisch, weil reale
+Lasten spitz sind. Bei Kirchen ist der Effekt besonders groß. Sobald ein gemessener
+Lastgang vorliegt, ist `hourlyFromSeries` der Vorzugsweg.
 
 ### Andere Kacheln finden
 
@@ -114,6 +155,22 @@ kommerzielles Angebot.
 | GeoJSON-Ausgabe zur Sichtprüfung | läuft |
 | Kartenoberfläche mit Auswahl | läuft |
 | Modul-Belegung mit Randabständen | läuft, im Web Worker |
+| Sonnenstand, Einstrahlung, Ertrag | läuft, gegen pvlib und PVGIS geprüft |
+| Verschattung durch Nachbargebäude | läuft |
+| Verschattung durch Bewuchs und Gelände | offen |
+| Lastprofile (BDEW 2025) | läuft |
+| Speicher-Dispatch, Eigenverbrauch, Autarkie | läuft |
+| Energieflussdiagramm und Monatsbilanz | läuft |
+| EEG-Regelwerk mit Herkunftszwang | läuft |
+| Volleinspeisung, Überschusseinspeisung | läuft |
+| Stromsteuer und Befreiung (StromStG) | läuft |
+| Modellvergleich mit Kipppunkt | läuft |
+| Mieterstrom (§ 21), § 42b EnWG | offen — Datensätze bewusst nicht hinterlegt |
+| Netzentgelte, Umlagen, Umsatzsteuer | offen |
+| Direktvermarktung, negative Preise (§ 51) | offen |
+| Cashflow über 25 Jahre, Finanzierungswasserfall | läuft |
+| Kapitalwert, IRR, Amortisation, LCOE, Kapitaldienstdeckung | läuft |
+| Ausgabe in der Oberfläche | offen |
 | PMTiles-Erzeugung | offen |
 | Ertrags- und Verbrauchsmodell | offen |
 | Betreibermodelle, Finanzierung | offen |
@@ -125,6 +182,12 @@ Der Meilensteinplan steht in [KONZEPT.md](KONZEPT.md#8-meilensteine).
 ```
 packages/geo/      Geometrie, Koordinaten, Modulbelegung, Einheiten als Branded Types
                    — kein React, kein DOM, im Browser wie in Node lauffähig
+packages/pv/       Sonnenstand, Einstrahlung, Verschattung, Ertrag, Referenzjahr-Format
+packages/load/     BDEW-Lastprofile, Feiertage, Lastgang-Import
+packages/battery/  Speicher-Dispatch, Energieflüsse, Eigenverbrauch und Autarkie
+packages/units/    Physikalische Einheiten als Branded Types — Grundlage aller Pakete
+packages/regulatory/ EEG und StromStG als versionierte Daten mit Herkunftszwang
+packages/finance/  Cashflow, Finanzierungswasserfall, Investitionskennzahlen
 data-pipeline/     CityGML → geprüfte Dachebenen → GeoJSON, läuft in Node
 apps/web/          Oberfläche: React, MapLibre, Belegung im Web Worker
 .claude/skills/    Verbindliche Konventionen für Design, Code, Recht, Sicherheit

@@ -11,8 +11,8 @@
  */
 
 import type { Readable } from 'node:stream';
-import { SaxesParser } from 'saxes';
 import type { Vec3 } from '@oec/geo';
+import { SaxesParser } from 'saxes';
 
 /** Eine Dachfläche, wie sie in der Quelldatei steht — ungeprüft. */
 export interface RawRoofSurface {

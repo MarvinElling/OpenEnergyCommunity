@@ -14,6 +14,14 @@
  * Quelldaten.
  */
 
+import {
+  type KWhPerM2,
+  type Lat,
+  type Lon,
+  lat as toLat,
+  lon as toLon,
+} from '@oec/units';
+
 export const HOURS_PER_YEAR = 8760;
 
 /** Tage je Monat im Bezugsjahr. Referenzjahre haben nie einen Schalttag. */
@@ -43,8 +51,8 @@ const HEADER_BYTES = 16;
 const FIELDS = 5;
 
 export interface TmyData {
-  readonly lat: number;
-  readonly lon: number;
+  readonly lat: Lat;
+  readonly lon: Lon;
   /** Globalstrahlung horizontal, W/m². */
   readonly ghi: Int16Array;
   /** Direktstrahlung senkrecht zur Sonne, W/m². */
@@ -128,12 +136,10 @@ export function encodeTmy(data: {
  */
 export function scaleToMonthlyMeans(
   tmy: TmyData,
-  monthlyGhiKWhPerM2: readonly number[],
+  monthlyGhiKWhPerM2: readonly KWhPerM2[],
 ): TmyData {
   if (monthlyGhiKWhPerM2.length !== 12) {
-    throw new Error(
-      `Monatsmittel: ${monthlyGhiKWhPerM2.length} Werte statt 12`,
-    );
+    throw new Error(`Monatsmittel: ${monthlyGhiKWhPerM2.length} Werte statt 12`);
   }
 
   const ghi = Int16Array.from(tmy.ghi);
@@ -190,8 +196,8 @@ export function decodeTmy(bytes: Uint8Array): TmyData {
   };
 
   return {
-    lat: view.getFloat32(8, true),
-    lon: view.getFloat32(12, true),
+    lat: toLat(view.getFloat32(8, true)),
+    lon: toLon(view.getFloat32(12, true)),
     ghi: values.slice(0, HOURS_PER_YEAR),
     dni: values.slice(HOURS_PER_YEAR, 2 * HOURS_PER_YEAR),
     dhi: values.slice(2 * HOURS_PER_YEAR, 3 * HOURS_PER_YEAR),

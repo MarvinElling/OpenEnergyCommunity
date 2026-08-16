@@ -63,7 +63,9 @@ describe('utm32ToLonLat gegen PROJ', () => {
     expect(fern.length).toBeGreaterThan(0);
     for (const p of fern) {
       const { lon, lat } = utm32ToLonLat(p.east, p.north);
-      expect(Math.hypot(metresLon(lon - p.lon, p.lat), metresLat(lat - p.lat))).toBeLessThan(1e-6);
+      expect(
+        Math.hypot(metresLon(lon - p.lon, p.lat), metresLat(lat - p.lat)),
+      ).toBeLessThan(1e-6);
     }
   });
 });

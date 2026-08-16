@@ -41,7 +41,10 @@ describe('footprintToPlane', () => {
       ],
       frame,
     );
-    expect(Math.hypot(quer[1]!.x - quer[0]!.x, quer[1]!.y - quer[0]!.y)).toBeCloseTo(10, 9);
+    expect(Math.hypot(quer[1]!.x - quer[0]!.x, quer[1]!.y - quer[0]!.y)).toBeCloseTo(
+      10,
+      9,
+    );
 
     // Strecke rein in Nord-Süd-Richtung — entlang der Falllinie, wird gestreckt.
     const laengs = footprintToPlane(

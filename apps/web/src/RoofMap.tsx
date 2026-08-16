@@ -52,10 +52,14 @@ const readPalette = (): Palette => ({
 const fillColour = (p: Palette): DataDrivenPropertyValueSpecification<string> => [
   'match',
   ['get', 'eignung'],
-  'best', p.best,
-  'good', p.good,
-  'fair', p.fair,
-  'poor', p.poor,
+  'best',
+  p.best,
+  'good',
+  p.good,
+  'fair',
+  p.fair,
+  'poor',
+  p.poor,
   p.fair,
 ];
 
@@ -102,14 +106,21 @@ export function RoofMap(): JSX.Element {
         version: 8,
         sources: {},
         layers: [
-          { id: 'hintergrund', type: 'background', paint: { 'background-color': palette.background } },
+          {
+            id: 'hintergrund',
+            type: 'background',
+            paint: { 'background-color': palette.background },
+          },
         ],
       },
       center: [11.5, 48.8],
       zoom: 6,
       attributionControl: false,
     });
-    instance.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    instance.addControl(
+      new maplibregl.NavigationControl({ showCompass: false }),
+      'top-right',
+    );
     instance.on('load', () => {
       ready.current = true;
     });
@@ -188,7 +199,6 @@ export function RoofMap(): JSX.Element {
       } else if (existing instanceof maplibregl.GeoJSONSource) {
         existing.setData(data);
       }
-
     };
 
     if (ready.current) apply();

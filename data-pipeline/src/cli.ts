@@ -78,7 +78,7 @@ function parseArgs(argv: readonly string[]): Options {
     } else if (arg === '--geojson') {
       geojson = argv[++i] ?? null;
       if (geojson === null) throw new Error('--geojson braucht einen Dateinamen');
-    } else if (arg !== undefined && arg.startsWith('--')) {
+    } else if (arg?.startsWith('--')) {
       throw new Error(`Unbekannter Schalter: ${arg}`);
     } else if (arg !== undefined) {
       positional.push(arg);

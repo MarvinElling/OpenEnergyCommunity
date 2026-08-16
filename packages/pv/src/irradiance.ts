@@ -19,29 +19,39 @@
  * Winkelkonvention wie im gesamten Projekt: Azimut 0° = Nord, im Uhrzeigersinn.
  */
 
+import {
+  type Cosine,
+  cosine,
+  type Deg,
+  type Ratio,
+  ratio,
+  type WPerM2,
+  wPerM2,
+} from '@oec/units';
+
 const RAD = Math.PI / 180;
 
 /** Solarkonstante, W/m². WMO-Wert. */
-export const SOLAR_CONSTANT = 1367;
+export const SOLAR_CONSTANT: WPerM2 = wPerM2(1367);
 
 /** Übliche Albedo für Wiesen, Äcker und bebautes Umland. */
-export const DEFAULT_ALBEDO = 0.2;
+export const DEFAULT_ALBEDO: Ratio = ratio(0.2);
 
 export interface SurfaceOrientation {
-  readonly tiltDeg: number;
+  readonly tiltDeg: Deg;
   /** Azimut der Flächennormalen. Bei horizontaler Fläche beliebig. */
-  readonly azimuthDeg: number;
+  readonly azimuthDeg: Deg;
 }
 
 export interface PoaIrradiance {
-  /** Direktanteil in der Modulebene, W/m². */
-  readonly beam: number;
-  /** Diffusanteil aus dem Himmel, W/m². */
-  readonly skyDiffuse: number;
-  /** Vom Boden reflektierter Anteil, W/m². */
-  readonly groundReflected: number;
-  /** Summe vor Reflexionsverlusten, W/m². */
-  readonly total: number;
+  /** Direktanteil in der Modulebene. */
+  readonly beam: WPerM2;
+  /** Diffusanteil aus dem Himmel. */
+  readonly skyDiffuse: WPerM2;
+  /** Vom Boden reflektierter Anteil. */
+  readonly groundReflected: WPerM2;
+  /** Summe vor Reflexionsverlusten. */
+  readonly total: WPerM2;
 }
 
 /**
@@ -49,16 +59,16 @@ export interface PoaIrradiance {
  * Negative Werte bedeuten: die Sonne steht hinter der Fläche.
  */
 export function cosAngleOfIncidence(
-  solarElevationDeg: number,
-  solarAzimuthDeg: number,
+  solarElevationDeg: Deg,
+  solarAzimuthDeg: Deg,
   surface: SurfaceOrientation,
-): number {
+): Cosine {
   const zenith = (90 - solarElevationDeg) * RAD;
   const tilt = surface.tiltDeg * RAD;
   const deltaAzimuth = (solarAzimuthDeg - surface.azimuthDeg) * RAD;
-  return (
+  return cosine(
     Math.cos(zenith) * Math.cos(tilt) +
-    Math.sin(zenith) * Math.sin(tilt) * Math.cos(deltaAzimuth)
+      Math.sin(zenith) * Math.sin(tilt) * Math.cos(deltaAzimuth),
   );
 }
 
@@ -66,8 +76,8 @@ export function cosAngleOfIncidence(
  * Extraterrestrische Bestrahlungsstärke senkrecht zur Sonne, W/m².
  * Schwankt über das Jahr um ±3,3% durch die Exzentrizität der Erdbahn.
  */
-export function extraterrestrialNormal(dayOfYear: number): number {
-  return SOLAR_CONSTANT * (1 + 0.033 * Math.cos((2 * Math.PI * dayOfYear) / 365));
+export function extraterrestrialNormal(dayOfYear: number): WPerM2 {
+  return wPerM2(SOLAR_CONSTANT * (1 + 0.033 * Math.cos((2 * Math.PI * dayOfYear) / 365)));
 }
 
 /**
@@ -79,17 +89,17 @@ export function poaHayDavies(
   ghi: number,
   dni: number,
   dhi: number,
-  solarElevationDeg: number,
-  solarAzimuthDeg: number,
+  solarElevationDeg: Deg,
+  solarAzimuthDeg: Deg,
   surface: SurfaceOrientation,
   dayOfYear: number,
-  albedo: number = DEFAULT_ALBEDO,
+  albedo: Ratio = DEFAULT_ALBEDO,
 ): PoaIrradiance {
   const zero: PoaIrradiance = {
-    beam: 0,
-    skyDiffuse: 0,
-    groundReflected: 0,
-    total: 0,
+    beam: wPerM2(0),
+    skyDiffuse: wPerM2(0),
+    groundReflected: wPerM2(0),
+    total: wPerM2(0),
   };
   // Unter dieser Sonnenhöhe wird der Strahlengang so flach, dass die Modelle nicht mehr
   // tragen; der Ertragsbeitrag ist zugleich vernachlässigbar.
@@ -110,14 +120,14 @@ export function poaHayDavies(
   const rb = cosZenith > 0.02 ? Math.max(0, cosAoi) / cosZenith : 0;
 
   const skyDiffuse =
-    dhi * (anisotropy * rb + (1 - anisotropy) * (1 + Math.cos(tilt)) / 2);
+    dhi * (anisotropy * rb + ((1 - anisotropy) * (1 + Math.cos(tilt))) / 2);
   const groundReflected = ghi * albedo * ((1 - Math.cos(tilt)) / 2);
 
   return {
-    beam,
-    skyDiffuse,
-    groundReflected,
-    total: beam + skyDiffuse + groundReflected,
+    beam: wPerM2(beam),
+    skyDiffuse: wPerM2(skyDiffuse),
+    groundReflected: wPerM2(groundReflected),
+    total: wPerM2(beam + skyDiffuse + groundReflected),
   };
 }
 
@@ -128,10 +138,9 @@ export function poaHayDavies(
  * Einfall, gegen 0 bei streifendem. `ar` ist der Winkelverlust-Parameter; 0,16 ist der
  * Standardwert für Glas ohne Antireflexbeschichtung.
  */
-export function incidenceAngleModifier(cosAoi: number, ar = 0.16): number {
-  if (cosAoi <= 0) return 0;
+export function incidenceAngleModifier(cosAoi: Cosine, ar = 0.16): Ratio {
+  if (cosAoi <= 0) return ratio(0);
   const denominator = 1 - Math.exp(-1 / ar);
-  const iam =
-    (1 - Math.exp(-cosAoi / ar)) / denominator;
-  return Math.max(0, Math.min(1, iam));
+  const iam = (1 - Math.exp(-cosAoi / ar)) / denominator;
+  return ratio(Math.max(0, Math.min(1, iam)));
 }

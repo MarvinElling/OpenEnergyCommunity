@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { lat, lon } from '@oec/units';
 import { describe, expect, it } from 'vitest';
 import { julianDay, solarPosition, solarPositionForHour } from '../src/solarPosition.ts';
 
@@ -38,7 +39,7 @@ describe('solarPosition gegen pvlib', () => {
     let worstAt = '';
     for (const p of reference.punkte) {
       if (p.elevation < 0) continue;
-      const result = solarPosition(jdOf(p.utc), p.lat, p.lon);
+      const result = solarPosition(jdOf(p.utc), lat(p.lat), lon(p.lon));
       const deviation = Math.abs(result.elevation - p.elevation);
       if (deviation > worst) {
         worst = deviation;
@@ -55,7 +56,7 @@ describe('solarPosition gegen pvlib', () => {
       // Nahe am Horizont wird der Azimut numerisch empfindlich und ist für den
       // Ertrag ohnehin bedeutungslos.
       if (p.elevation < 3) continue;
-      const result = solarPosition(jdOf(p.utc), p.lat, p.lon);
+      const result = solarPosition(jdOf(p.utc), lat(p.lat), lon(p.lon));
       const raw = Math.abs(result.azimuth - p.azimuth);
       const deviation = Math.min(raw, 360 - raw);
       if (deviation > worst) {
@@ -77,14 +78,14 @@ describe('julianDay', () => {
 
 describe('solarPositionForHour', () => {
   it('setzt den Zeitstempel in die Mitte der Stunde', () => {
-    const mittags = solarPositionForHour(12, 48.6, 13.8);
-    const direkt = solarPosition(julianDay(2019, 1, 1, 12.5), 48.6, 13.8);
+    const mittags = solarPositionForHour(12, lat(48.6), lon(13.8));
+    const direkt = solarPosition(julianDay(2019, 1, 1, 12.5), lat(48.6), lon(13.8));
     expect(mittags.elevation).toBeCloseTo(direkt.elevation, 9);
   });
 
   it('liefert im Winter tiefere Sonnenstände als im Sommer', () => {
-    const winterMittag = solarPositionForHour(11, 48.6, 13.8);
-    const sommerMittag = solarPositionForHour(180 * 24 + 11, 48.6, 13.8);
+    const winterMittag = solarPositionForHour(11, lat(48.6), lon(13.8));
+    const sommerMittag = solarPositionForHour(180 * 24 + 11, lat(48.6), lon(13.8));
     expect(sommerMittag.elevation).toBeGreaterThan(winterMittag.elevation + 30);
   });
 
@@ -93,7 +94,7 @@ describe('solarPositionForHour', () => {
     // liegt bei etwa 11:05 UTC.
     let hoechster = -90;
     for (let h = 10; h <= 13; h++) {
-      const pos = solarPositionForHour(354 * 24 + h, 48.64, 13.77);
+      const pos = solarPositionForHour(354 * 24 + h, lat(48.64), lon(13.77));
       if (pos.elevation > hoechster) hoechster = pos.elevation;
     }
     expect(hoechster).toBeGreaterThan(17);

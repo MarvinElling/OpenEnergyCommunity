@@ -9,17 +9,24 @@
  */
 
 import { deg, estimateCapacityTotal, squareMetre } from '@oec/geo';
+import { availableProfiles } from '@oec/load';
 import type { JSX } from 'react';
 import { useEffect, useMemo } from 'react';
+import { EnergyFlow } from './charts/EnergyFlow.tsx';
+import { MonthlyChart } from './charts/MonthlyChart.tsx';
 import {
   formatArea,
   formatCount,
   formatDate,
+  formatEnergy,
+  formatPercent,
   formatPower,
   formatTilt,
 } from './format.ts';
 import { RoofMap } from './RoofMap.tsx';
-import { type RoofFeature, useStore } from './state.ts';
+import { computeFlows, type RoofFeature, useStore } from './state.ts';
+
+const PROFILES = availableProfiles();
 
 const ASPECT_LABEL: Readonly<Record<string, string>> = {
   best: 'südnah oder flach',
@@ -54,6 +61,7 @@ function RoofRow(props: {
   selected: boolean;
   focused: boolean;
   modules: number | null;
+  annualKWh: number | null;
   onToggle: () => void;
 }): JSX.Element {
   const p = props.plane.properties;
@@ -71,7 +79,13 @@ function RoofRow(props: {
           <span className="roof__title">
             {formatArea(p.flaeche_m2)} · {p.ausrichtung}
             {props.modules !== null ? (
-              <span className="roof__modules"> {formatCount(props.modules)} Module</span>
+              <span className="roof__modules">
+                {' '}
+                {formatCount(props.modules)} Module
+                {props.annualKWh !== null && props.annualKWh > 0
+                  ? ` · ${formatEnergy(props.annualKWh)}/a`
+                  : ''}
+              </span>
             ) : null}
           </span>
           <br />
@@ -100,10 +114,12 @@ export function App(): JSX.Element {
   const packingProgress = useStore((s) => s.packingProgress);
   const toggle = useStore((s) => s.toggle);
   const focusOn = useStore((s) => s.focusOn);
-  const selectAll = useStore((s) => s.selectAll);
   const selectSuitable = useStore((s) => s.selectSuitable);
   const clearSelection = useStore((s) => s.clearSelection);
   const runPacking = useStore((s) => s.runPacking);
+  const selectBuildingOf = useStore((s) => s.selectBuildingOf);
+  const consumption = useStore((s) => s.consumption);
+  const setConsumption = useStore((s) => s.setConsumption);
 
   /*
    * Ergebnis sofort sichtbar: geeignete Flächen sind vorausgewählt, und die Karte zeigt
@@ -112,13 +128,15 @@ export function App(): JSX.Element {
    */
   useEffect(() => {
     if (status !== 'bereit' || planes.length === 0) return;
-    selectSuitable();
     const largest = [...planes].sort(
       (a, b) => b.properties.flaeche_m2 - a.properties.flaeche_m2,
     )[0];
-    if (largest !== undefined) focusOn(largest.properties.flaeche);
+    if (largest !== undefined) {
+      focusOn(largest.properties.flaeche);
+      selectBuildingOf(largest.properties.flaeche);
+    }
     void runPacking();
-  }, [status, planes, selectSuitable, focusOn, runPacking]);
+  }, [status, planes, focusOn, selectBuildingOf, runPacking]);
 
   const chosen = useMemo(() => new Set(selected), [selected]);
 
@@ -128,6 +146,8 @@ export function App(): JSX.Element {
 
     let modules = 0;
     let packedCapacity = 0;
+    let annualKWh = 0;
+    let clearKWh = 0;
     let complete = true;
     for (const plane of picked) {
       const result = packing[plane.properties.flaeche];
@@ -137,6 +157,10 @@ export function App(): JSX.Element {
       }
       modules += result.count;
       packedCapacity += result.capacityKWp;
+      annualKWh += result.annualKWh;
+      // Ertrag ohne Verschattung, um den Verlust über alle Flächen zu gewichten.
+      clearKWh +=
+        result.shadingLoss < 1 ? result.annualKWh / (1 - result.shadingLoss) : 0;
     }
 
     const estimated = estimateCapacityTotal(
@@ -157,9 +181,21 @@ export function App(): JSX.Element {
       modules,
       capacity: complete && picked.length > 0 ? packedCapacity : estimated,
       isEstimate: !complete || picked.length === 0,
+      annualKWh,
+      shadingLoss: clearKWh > 0 ? 1 - annualKWh / clearKWh : 0,
       oldest: dates[0] ?? null,
     };
   }, [planes, chosen, packing]);
+
+  /*
+   * Energieflüsse zur aktuellen Auswahl. Läuft auf dem Hauptthread, weil das Aufsummieren
+   * und der Dispatch zusammen wenige Millisekunden brauchen — der Regler reagiert damit
+   * unmittelbar. Die teure Rechnung ist längst im Worker erledigt.
+   */
+  const flows = useMemo(() => {
+    if (packingStatus !== 'fertig') return null;
+    return computeFlows(packing, selected, consumption);
+  }, [packing, selected, consumption, packingStatus]);
 
   const oldestOverall = useMemo(() => {
     const dates = planes
@@ -206,11 +242,18 @@ export function App(): JSX.Element {
         </div>
 
         <div className="toolbar">
-          <button type="button" className="btn btn--primary" onClick={selectSuitable}>
-            Geeignete
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={() => {
+              if (focused !== null) selectBuildingOf(focused);
+            }}
+            disabled={focused === null}
+          >
+            Gebäude
           </button>
-          <button type="button" className="btn" onClick={selectAll}>
-            Alle
+          <button type="button" className="btn" onClick={selectSuitable}>
+            Geeignete
           </button>
           <button type="button" className="btn" onClick={clearSelection}>
             Keine
@@ -228,25 +271,129 @@ export function App(): JSX.Element {
         </div>
 
         <div className="stats">
-          <Stat label="Ausgewählt" value={formatCount(summary.count)} hint="Dachflächen" />
-          <Stat label="Dachfläche" value={formatArea(summary.area)} />
-          <Stat
-            label="Module"
-            value={packingStatus === 'fertig' ? formatCount(summary.modules) : '–'}
-            hint={
-              packingStatus === 'fertig'
-                ? undefined
-                : `Belegung läuft… ${Math.round(packingProgress * 100)}%`
-            }
-          />
           <Stat
             label="Leistung"
             value={formatPower(summary.capacity)}
             estimate={summary.isEstimate}
+            hint={
+              packingStatus === 'fertig'
+                ? `${formatCount(summary.modules)} Module auf ${formatCount(summary.count)} Flächen`
+                : `Belegung läuft… ${Math.round(packingProgress * 100)}%`
+            }
+          />
+          <Stat label="Dachfläche" value={formatArea(summary.area)} hint="ausgewählt" />
+          <Stat
+            label="Jahresertrag"
+            value={packingStatus === 'fertig' ? formatEnergy(summary.annualKWh) : '–'}
+            hint={packingStatus === 'fertig' ? 'Wechselstrom, erstes Jahr' : undefined}
+          />
+          <Stat
+            label="Spez. Ertrag"
+            value={
+              packingStatus === 'fertig' && summary.capacity > 0
+                ? formatCount(Math.round(summary.annualKWh / summary.capacity))
+                : '–'
+            }
+            hint={
+              packingStatus === 'fertig'
+                ? `kWh/kWp · Verschattung −${formatPercent(summary.shadingLoss)}`
+                : undefined
+            }
           />
         </div>
 
         <div className="panel__scroll">
+          <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border)' }}>
+            <h2 style={{ marginBottom: 10 }}>Verbrauch am Standort</h2>
+
+            <div className="field">
+              <label className="field__label" htmlFor="profil">
+                Lastprofil
+              </label>
+              <select
+                id="profil"
+                value={consumption.profile}
+                onChange={(event) => {
+                  const value = PROFILES.find((p) => p.code === event.target.value);
+                  if (value !== undefined) setConsumption({ profile: value.code });
+                }}
+              >
+                {PROFILES.map((profile) => (
+                  <option key={profile.code} value={profile.code}>
+                    {profile.bezeichnung} ({profile.code})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field">
+              <label className="field__label" htmlFor="verbrauch">
+                Jahresverbrauch
+                <span className="field__value">
+                  {formatEnergy(consumption.annualKWh)}
+                </span>
+              </label>
+              <input
+                id="verbrauch"
+                type="number"
+                min={0}
+                step={1000}
+                value={consumption.annualKWh}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  if (Number.isFinite(value) && value >= 0) {
+                    setConsumption({ annualKWh: value });
+                  }
+                }}
+              />
+            </div>
+
+            <div className="field">
+              <label className="field__label" htmlFor="speicher">
+                Speicher
+                <span className="field__value">
+                  {consumption.batteryKWh === 0
+                    ? 'keiner'
+                    : `${formatCount(consumption.batteryKWh)} kWh`}
+                </span>
+              </label>
+              <input
+                id="speicher"
+                type="range"
+                min={0}
+                max={400}
+                step={10}
+                value={consumption.batteryKWh}
+                onChange={(event) => {
+                  setConsumption({ batteryKWh: Number(event.target.value) });
+                }}
+              />
+            </div>
+
+            <div className="field">
+              <label className="field__label" htmlFor="grenze">
+                Einspeisegrenze
+                <span className="field__value">
+                  {consumption.exportLimitKW === null
+                    ? 'keine'
+                    : `${formatCount(consumption.exportLimitKW)} kW`}
+                </span>
+              </label>
+              <input
+                id="grenze"
+                type="range"
+                min={0}
+                max={500}
+                step={10}
+                value={consumption.exportLimitKW ?? 500}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  setConsumption({ exportLimitKW: value >= 500 ? null : value });
+                }}
+              />
+            </div>
+          </div>
+
           <ul className="roof-list">
             {[...planes]
               .sort((a, b) => b.properties.flaeche_m2 - a.properties.flaeche_m2)
@@ -257,6 +404,7 @@ export function App(): JSX.Element {
                   selected={chosen.has(plane.properties.flaeche)}
                   focused={focused === plane.properties.flaeche}
                   modules={packing[plane.properties.flaeche]?.count ?? null}
+                  annualKWh={packing[plane.properties.flaeche]?.annualKWh ?? null}
                   onToggle={() => {
                     toggle(plane.properties.flaeche);
                     focusOn(plane.properties.flaeche);
@@ -268,10 +416,11 @@ export function App(): JSX.Element {
 
         <div className="panel__foot">
           <p>
-            Die Module sind geometrisch verlegt, mit Randabstand und bei Flachdach mit
-            Reihenabstand gegen Eigenverschattung. LoD2 kennt aber weder Gauben noch
-            Schornsteine oder Lüftungsaufbauten — die tatsächlich belegbare Fläche ist
-            kleiner. Modellrechnung, keine Rechts-, Steuer- oder Anlageberatung.
+            Module geometrisch verlegt, Ertrag stündlich über ein Jahr gerechnet,
+            Verschattung aus den Nachbargebäuden. Nicht enthalten: Bewuchs, Gauben,
+            Schornsteine und Lüftungsaufbauten — LoD2 kennt sie nicht. Die
+            Transpositionsmodelle unterscheiden sich untereinander um mehrere Prozent.
+            Modellrechnung, keine Rechts-, Steuer- oder Anlageberatung.
           </p>
           {attribution === '' ? null : <p>{attribution}</p>}
           <p>
@@ -298,6 +447,50 @@ export function App(): JSX.Element {
           ))}
           <div style={{ marginTop: 6 }}>Orientierungshilfe, keine Ertragsaussage.</div>
         </div>
+      </div>
+
+      <div className="results">
+        {flows === null ? (
+          <div className="state">
+            <div className="state__title">
+              {packingStatus === 'fertig'
+                ? 'Keine Dachfläche ausgewählt'
+                : 'Auswertung wird gerechnet…'}
+            </div>
+            <p>
+              {packingStatus === 'fertig'
+                ? 'Wähle links mindestens eine Fläche aus.'
+                : `${Math.round(packingProgress * 100)}% — Belegung, Verschattung und Ertrag`}
+            </p>
+          </div>
+        ) : (
+          <>
+            <EnergyFlow
+              generationKWh={flows.summary.generationKWh}
+              consumptionKWh={flows.summary.consumptionKWh}
+              directUseKWh={flows.summary.directUseKWh}
+              batteryChargeKWh={flows.summary.batteryChargeKWh}
+              batteryDischargeKWh={flows.summary.batteryDischargeKWh}
+              gridExportKWh={flows.summary.gridExportKWh}
+              gridImportKWh={flows.summary.gridImportKWh}
+              curtailmentKWh={flows.summary.curtailmentKWh}
+              selfConsumptionRatio={flows.summary.selfConsumptionRatio}
+              selfSufficiencyRatio={flows.summary.selfSufficiencyRatio}
+            />
+            <MonthlyChart
+              direct={flows.monthly.direct}
+              charge={flows.monthly.charge}
+              exported={flows.monthly.exported}
+              curtailed={flows.monthly.curtailed}
+            />
+            <p style={{ fontSize: 12, color: 'var(--fg-subtle)' }}>
+              Verbrauch aus einem Standardlastprofil — einem geglätteten Mittelwert über
+              viele Abnehmer. Für ein einzelnes Gebäude überschätzt das die
+              Eigenverbrauchsquote systematisch, weil reale Lasten spitz sind. Belastbar
+              wird die Zahl erst mit einem gemessenen Lastgang.
+            </p>
+          </>
+        )}
       </div>
     </div>
   );

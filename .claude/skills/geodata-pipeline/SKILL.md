@@ -118,7 +118,12 @@ in der Doku. Details und offene Punkte in Skill `rechtliches`.
 
 Es handelt sich um Behördenserver ohne kommerzielles Angebot.
 
-- Ein aussagekräftiger `User-Agent` mit Projekt-URL und Kontaktadresse
+- Ein aussagekräftiger `User-Agent` mit Projekt-URL — aber **in konventioneller Form**:
+  `Mozilla/5.0 (compatible; Produkt/Version; +URL)`. Zwei Fallen, beide gemessen:
+  Nicht-ASCII im Header (ein Umlaut genügt) führt zu HTTP 403, und freier Fließtext
+  nach der Klammer lässt Schutzschichten mit einer HTML-Sperrseite unter **Status 200**
+  antworten — also ohne erkennbaren Fehler. Jede Abfrage muss deshalb den Inhaltstyp
+  prüfen und nicht bloß den Statuscode.
 - Drosselung mit Pausen zwischen Anfragen, nie parallel eskalieren
 - Bulk-Download von 141 GB vorab mit dem Anbieter klären
 - Bereits geladene Kacheln zwischenspeichern, `If-Modified-Since` nutzen

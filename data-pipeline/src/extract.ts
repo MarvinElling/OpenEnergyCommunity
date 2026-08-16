@@ -194,7 +194,8 @@ export function createExtractor(): Extractor {
       let pitchedTiltMedianDeg: number | null = null;
       // Median aus dem Histogramm, Flachdächer (Bucket 0…2) ausgenommen.
       let pitchedTotal = 0;
-      for (let i = 3; i < tiltHistogram.length; i++) pitchedTotal += tiltHistogram[i] ?? 0;
+      for (let i = 3; i < tiltHistogram.length; i++)
+        pitchedTotal += tiltHistogram[i] ?? 0;
       if (pitchedTotal > 0) {
         let seen = 0;
         for (let i = 3; i < tiltHistogram.length; i++) {
@@ -241,7 +242,9 @@ export function validateReport(report: ExtractionReport): readonly string[] {
   const problems: string[] = [];
 
   if (report.planesAccepted === 0) {
-    problems.push('Keine einzige gültige Dachfläche — vermutlich Parser- oder Formatfehler');
+    problems.push(
+      'Keine einzige gültige Dachfläche — vermutlich Parser- oder Formatfehler',
+    );
   }
 
   const median = report.pitchedTiltMedianDeg;
@@ -263,7 +266,8 @@ export function validateReport(report: ExtractionReport): readonly string[] {
   }
 
   if (report.planesAccepted > 0) {
-    const rejectShare = report.planesRejected / (report.planesAccepted + report.planesRejected);
+    const rejectShare =
+      report.planesRejected / (report.planesAccepted + report.planesRejected);
     if (rejectShare > 0.05) {
       problems.push(
         `${(rejectShare * 100).toFixed(1)}% der Polygone wurden abgelehnt — ` +

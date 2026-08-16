@@ -63,7 +63,12 @@ function ringToCoordinates(plane: ExtractedPlane): number[][] {
   // Doppelten Schlusspunkt entfernen, Umlaufsinn prüfen, dann sauber schließen.
   const first = points[0];
   const last = points.at(-1);
-  if (first !== undefined && last !== undefined && first[0] === last[0] && first[1] === last[1]) {
+  if (
+    first !== undefined &&
+    last !== undefined &&
+    first[0] === last[0] &&
+    first[1] === last[1]
+  ) {
     points.pop();
   }
 
@@ -93,10 +98,14 @@ export function planeToFeature(plane: ExtractedPlane): unknown {
     properties: {
       gebaeude: plane.buildingId,
       flaeche: plane.surfaceId,
-      dachform: plane.roofType === null ? null : (ROOF_TYPE_NAMES[plane.roofType] ?? plane.roofType),
+      dachform:
+        plane.roofType === null
+          ? null
+          : (ROOF_TYPE_NAMES[plane.roofType] ?? plane.roofType),
       neigung_grad: Number(plane.tiltDeg.toFixed(1)),
       azimut_grad: plane.azimuthDeg === null ? null : Number(plane.azimuthDeg.toFixed(1)),
-      ausrichtung: plane.azimuthDeg === null ? 'horizontal' : compassLabel(deg(plane.azimuthDeg)),
+      ausrichtung:
+        plane.azimuthDeg === null ? 'horizontal' : compassLabel(deg(plane.azimuthDeg)),
       eignung: rating,
       flaeche_m2: Number(plane.areaM2.toFixed(1)),
       grundriss_m2: Number(plane.footprintAreaM2.toFixed(1)),

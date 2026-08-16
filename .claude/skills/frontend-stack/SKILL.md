@@ -25,28 +25,39 @@ Leistung und Arbeit — kW gegen kWh — sowie von projizierter und geneigter Fl
 Compiler fängt das ab:
 
 ```ts
-declare const brand: unique symbol;
-type Brand<T, B> = T & { readonly [brand]: B };
+import { kW, type KWh, kWh, type KWp } from '@oec/units';
 
-export type KW    = Brand<number, 'kW'>;    // Leistung
-export type KWh   = Brand<number, 'kWh'>;   // Arbeit
-export type KWp   = Brand<number, 'kWp'>;   // Nennleistung
-export type Euro  = Brand<number, 'EUR'>;
-export type Deg   = Brand<number, 'deg'>;
-export type M2    = Brand<number, 'm2'>;
-export type Years = Brand<number, 'a'>;
-
-export const kWh = (n: number) => n as KWh;
+const arbeit: KWh = kWh(4200);
+const leistung = kW(9.9);
+// const falsch: KWh = leistung;   ← übersetzt nicht
 ```
+
+Die Typen und ihre Konstruktoren liegen in **`@oec/units`** — einem eigenen Paket, weil
+sie Grundlage aller Rechenpakete sind. Ein Lastprofil hat keinen Grund, von einem
+Geometriepaket abzuhängen.
 
 Regeln:
 
-- Jede Funktionssignatur an einer Paketgrenze nutzt Branded Types, keine nackten `number`
-- Umrechnungen leben in genau einer Datei je Paket, `units.ts`, und sind dort benannt:
-  `energyFromPower(p: KW, h: Hours): KWh`
+- **Physikalische Größen** an Paketgrenzen tragen eine Marke: Winkel, Längen, Flächen,
+  Leistung, Arbeit, Einstrahlung, Temperatur, Anteile, Geld, Länge und Breite.
+  Reine Zählgrößen bleiben nackte Zahlen — Anzahl, Feldindex, Stundenindex, Zonennummer,
+  Kalenderdatum. Eine Marke, die keine Verwechslung verhindert, ist nur Rauschen.
+- **Innerhalb** einer Funktion wird mit gewöhnlichen Zahlen gerechnet und erst beim
+  Rückgabewert wieder gebrandet. Sonst erstickt jede Schleife an Konstruktoraufrufen.
+- **Typisierte Felder** (`Float32Array`) können keine Marke tragen. Dort steht die Einheit
+  im Feldnamen, und beim Herauslesen wird sie über den Konstruktor wieder angelegt.
+- **Projektzustand bleibt ungebrandet.** Er geht durch JSON, localStorage und die URL, wo
+  Marken ohnehin verloren gehen. Gebrandet wird an der Rechengrenze.
+- Umrechnungen leben ausschließlich in `@oec/units` und sind dort benannt:
+  `energyFromPower(p: KW, hours: number): KWh`
 - Flächen werden nie ohne Qualifizierer geführt: `projectedArea` gegen `tiltedArea`.
   Diese Verwechslung war bereits in den LoD2-Rohdaten angelegt.
-- Prozent und Faktor nicht mischen. Intern immer Faktor (0…1), Prozent nur in der Anzeige.
+- Prozent und Faktor nicht mischen. Intern immer `Ratio` (0…1); der Konstruktor weist
+  einen Prozentwert ab, statt ihn zu kappen.
+
+Dass der Schutz wirkt, wird geprüft: `packages/units/test/units.test.ts` enthält
+`@ts-expect-error`-Fälle für jede Verwechslung. TypeScript meldet eine **ungenutzte**
+Direktive als Fehler — wer die Marken aufweicht, lässt damit den Typecheck scheitern.
 
 ## TypeScript-Strenge
 

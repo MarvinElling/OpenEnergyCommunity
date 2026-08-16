@@ -10,17 +10,16 @@
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noPropertyAccessFromIndexSignature": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
 
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-
-    "paths": {
-      "@oec/geo": ["./packages/geo/src/index.ts"],
-      "@oec/pv": ["./packages/pv/src/index.ts"]
-    }
+    "forceConsistentCasingInFileNames": true
   }
 }

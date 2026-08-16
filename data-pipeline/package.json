@@ -6,6 +6,7 @@
   "license": "AGPL-3.0-or-later",
   "dependencies": {
     "@oec/geo": "workspace:*",
+    "@oec/pv": "workspace:*",
     "saxes": "^6.0.0"
   }
 }

@@ -8,7 +8,9 @@ export default defineConfig({
   base: './',
   resolve: {
     alias: {
-      '@oec/geo': fileURLToPath(new URL('../../packages/geo/src/index.ts', import.meta.url)),
+      '@oec/geo': fileURLToPath(
+        new URL('../../packages/geo/src/index.ts', import.meta.url),
+      ),
     },
   },
   build: {

@@ -7,9 +7,59 @@
  * Siehe .claude/skills/frontend-stack/SKILL.md
  */
 
+import {
+  type BatterySpec,
+  checkEnergyBalance,
+  dispatch,
+  type EnergySummary,
+  summarise,
+} from '@oec/battery';
+import { hourlyProfile, type ProfileCode } from '@oec/load';
+import { monthOfHour } from '@oec/pv';
+import { kW, kWh, ratio } from '@oec/units';
 import { z } from 'zod';
 import { create } from 'zustand';
-import { packAll, type PackRequest, type PackResult } from './packingClient.ts';
+import { type PackRequest, type PackResult, packAll } from './packingClient.ts';
+
+const HOURS_PER_YEAR = 8760;
+
+/**
+ * Eingaben zum Verbrauch.
+ *
+ * Bewusst **ungebrandete** Zahlen: Der Projektzustand geht durch JSON, localStorage und
+ * die URL, wo Marken ohnehin verloren gehen. Gebrandet wird an der Rechengrenze in
+ * `computeFlows` — dort, wo die Werte geprüft und verwendet werden.
+ */
+export interface ConsumptionSettings {
+  readonly profile: ProfileCode;
+  readonly annualKWh: number;
+  readonly batteryKWh: number;
+  /** Einspeisegrenze in kW; null bedeutet keine Begrenzung. */
+  readonly exportLimitKW: number | null;
+}
+
+export const DEFAULT_CONSUMPTION: ConsumptionSettings = {
+  profile: 'G25',
+  annualKWh: 80_000,
+  batteryKWh: 0,
+  exportLimitKW: null,
+};
+
+/**
+ * Speicherkenngrößen aus der Kapazität ableiten.
+ *
+ * Lade- und Entladeleistung mit 0,5 C, Zykluswirkungsgrad 0,9 — marktüblich für
+ * Lithium-Systeme einschließlich Wechselrichter. Bis der Nutzer eigene Werte eingeben
+ * kann, sind das begründete Vorgabewerte, keine versteckten Konstanten.
+ */
+export function batteryFrom(capacityKWh: number): BatterySpec {
+  return {
+    usableCapacityKWh: kWh(capacityKWh),
+    maxChargeKW: kW(capacityKWh * 0.5),
+    maxDischargeKW: kW(capacityKWh * 0.5),
+    roundTripEfficiency: ratio(0.9),
+  };
+}
 
 /**
  * Geladene Kacheldaten sind nicht vertrauenswürdig — ein geteilter Link oder eine
@@ -73,14 +123,18 @@ interface AppState {
    * verworfen und niemals exportiert oder in die URL geschrieben.
    */
   readonly packing: Readonly<Record<string, PackResult>>;
-  readonly packingStatus: 'ruht' | 'laeuft' | 'fertig';
+  readonly packingStatus: 'ruht' | 'laeuft' | 'fertig' | 'fehler';
   readonly packingProgress: number;
+
+  readonly consumption: ConsumptionSettings;
+  setConsumption(patch: Partial<ConsumptionSettings>): void;
 
   toggle(id: string): void;
   focusOn(id: string | null): void;
   runPacking(): Promise<void>;
   selectAll(): void;
   selectSuitable(): void;
+  selectBuildingOf(planeId: string): void;
   clearSelection(): void;
   load(url: string): Promise<void>;
 }
@@ -95,6 +149,11 @@ export const useStore = create<AppState>()((set, get) => ({
   packing: {},
   packingStatus: 'ruht',
   packingProgress: 0,
+  consumption: DEFAULT_CONSUMPTION,
+
+  setConsumption(patch: Partial<ConsumptionSettings>): void {
+    set({ consumption: { ...get().consumption, ...patch } });
+  },
 
   focusOn(id: string | null): void {
     set({ focused: id });
@@ -110,15 +169,26 @@ export const useStore = create<AppState>()((set, get) => ({
       ring: plane.geometry.coordinates[0] ?? [],
       tiltDeg: plane.properties.neigung_grad,
       azimuthDeg: plane.properties.azimut_grad,
+      minHeightM: plane.properties.traufhoehe_m,
+      maxHeightM: plane.properties.firsthoehe_m,
+      buildingId: plane.properties.gebaeude,
     }));
 
-    const results = await packAll(requests, (done, total) => {
-      set({ packingProgress: done / total });
-    });
-
-    const packing: Record<string, PackResult> = {};
-    for (const result of results) packing[result.id] = result;
-    set({ packing, packingStatus: 'fertig', packingProgress: 1 });
+    try {
+      const results = await packAll(requests, (done, total) => {
+        set({ packingProgress: done / total });
+      });
+      const packing: Record<string, PackResult> = {};
+      for (const result of results) packing[result.id] = result;
+      set({ packing, packingStatus: 'fertig', packingProgress: 1 });
+    } catch (cause) {
+      // Keine stillen Fallbacks: ohne Einstrahlungsdaten gibt es keinen Ertrag,
+      // und ein geschätzter Ersatzwert sähe aus wie ein gerechneter.
+      set({
+        packingStatus: 'fehler',
+        error: cause instanceof Error ? cause.message : String(cause),
+      });
+    }
   },
 
   toggle(id: string): void {
@@ -137,7 +207,32 @@ export const useStore = create<AppState>()((set, get) => ({
   selectSuitable(): void {
     set({
       selected: get()
-        .planes.filter((p) => p.properties.eignung === 'best' || p.properties.eignung === 'good')
+        .planes.filter(
+          (p) => p.properties.eignung === 'best' || p.properties.eignung === 'good',
+        )
+        .map((p) => p.properties.flaeche),
+    });
+  },
+
+  /**
+   * Wählt die geeigneten Flächen des Gebäudes, zu dem die angegebene Fläche gehört.
+   *
+   * Das ist der reale Zuschnitt einer Anfrage: Eine Genossenschaft bewertet ein Dach,
+   * nicht ein Dorf. Die kachelweite Auswahl bleibt über „Geeignete" erreichbar, taugt
+   * aber eher zur Übersicht — Verbrauch und Erzeugung passen dort nicht zusammen.
+   */
+  selectBuildingOf(planeId: string): void {
+    const planes = get().planes;
+    const building = planes.find((p) => p.properties.flaeche === planeId)?.properties
+      .gebaeude;
+    if (building === undefined) return;
+    set({
+      selected: planes
+        .filter(
+          (p) =>
+            p.properties.gebaeude === building &&
+            (p.properties.eignung === 'best' || p.properties.eignung === 'good'),
+        )
         .map((p) => p.properties.flaeche),
     });
   },
@@ -179,3 +274,78 @@ export const useStore = create<AppState>()((set, get) => ({
     }
   },
 }));
+
+/**
+ * Energieflüsse für die aktuelle Auswahl.
+ *
+ * Läuft auf dem Hauptthread: Das Aufsummieren der ausgewählten Stundenreihen und der
+ * Speicher-Dispatch brauchen zusammen wenige Millisekunden, und der Regler soll
+ * unmittelbar reagieren. Die teure Rechnung — Belegung, Verschattung, Ertrag — ist
+ * längst im Worker erledigt und hängt nicht von diesen Eingaben ab.
+ */
+export interface MonthlyBreakdown {
+  readonly direct: readonly number[];
+  readonly charge: readonly number[];
+  readonly exported: readonly number[];
+  readonly curtailed: readonly number[];
+}
+
+export interface FlowResult {
+  readonly summary: EnergySummary;
+  readonly monthly: MonthlyBreakdown;
+}
+
+export function computeFlows(
+  packing: Readonly<Record<string, PackResult>>,
+  selected: readonly string[],
+  consumption: ConsumptionSettings,
+): FlowResult | null {
+  const chosen = selected
+    .map((id) => packing[id])
+    .filter((r): r is PackResult => r !== undefined);
+  if (chosen.length === 0) return null;
+
+  const generation = new Float32Array(HOURS_PER_YEAR);
+  for (const result of chosen) {
+    for (let h = 0; h < HOURS_PER_YEAR; h++) {
+      generation[h] = (generation[h] ?? 0) + (result.hourlyKWh[h] ?? 0);
+    }
+  }
+
+  const load = hourlyProfile(consumption.profile, kWh(consumption.annualKWh), {
+    bavaria: true,
+  });
+  const battery = batteryFrom(consumption.batteryKWh);
+  const flows = dispatch(generation, load, battery, {
+    exportLimitKW:
+      consumption.exportLimitKW === null ? undefined : kW(consumption.exportLimitKW),
+  });
+
+  // Die Energieerhaltung wird auch zur Laufzeit geprüft. Eine Verletzung wäre ein
+  // Modellfehler und darf nicht als plausibles Ergebnis durchgehen.
+  const violations = checkEnergyBalance(flows, battery);
+  if (violations.length > 0) {
+    throw new Error(
+      `Energiebilanz verletzt in Stunde ${violations[0]?.step} (${violations[0]?.side})`,
+    );
+  }
+
+  // Monatssummen der Erzeugungsseite. Sie summieren sich je Monat zur Erzeugung —
+  // dieselbe Aufteilung wie im Energieflussdiagramm, damit beide dasselbe erzählen.
+  const direct = new Array<number>(12).fill(0);
+  const charge = new Array<number>(12).fill(0);
+  const exported = new Array<number>(12).fill(0);
+  const curtailed = new Array<number>(12).fill(0);
+  for (let h = 0; h < HOURS_PER_YEAR; h++) {
+    const m = monthOfHour(h);
+    direct[m] = (direct[m] ?? 0) + (flows.directUse[h] ?? 0);
+    charge[m] = (charge[m] ?? 0) + (flows.batteryCharge[h] ?? 0);
+    exported[m] = (exported[m] ?? 0) + (flows.gridExport[h] ?? 0);
+    curtailed[m] = (curtailed[m] ?? 0) + (flows.curtailment[h] ?? 0);
+  }
+
+  return {
+    summary: summarise(flows, battery),
+    monthly: { direct, charge, exported, curtailed },
+  };
+}
