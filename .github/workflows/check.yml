@@ -1,0 +1,69 @@
+# Prüft jeden Zweig und jeden Pull Request.
+#
+# Ohne diese Prüfung fällt ein Integrationsbruch erst beim Zusammenführen auf — bei
+# paralleler Arbeit in mehreren Worktrees ist das der teuerste Zeitpunkt.
+#
+# Härtung nach .claude/skills/security/SKILL.md:
+#   - Rechte je Auftrag minimal, Vorgabe leer
+#   - Fremde Actions auf Commit-SHA gepinnt, nicht auf einen beweglichen Tag
+#   - Installation ausschließlich mit --frozen-lockfile
+#   - Keine Secrets nötig; der Auftrag lädt nur öffentliche Pakete
+
+name: check
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Quelltext holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: pnpm bereitstellen
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+
+      - name: Node bereitstellen
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Abhängigkeiten installieren
+        run: pnpm install --frozen-lockfile
+
+      - name: Linter und Formatierung
+        run: pnpm lint
+
+      - name: Typprüfung
+        run: pnpm typecheck
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Produktivbau
+        run: pnpm build
+
+      # Die strenge CSP trägt nur, solange der Bau keine Inline-Skripte erzeugt.
+      # Siehe apps/web/index.html und .claude/skills/security/SKILL.md
+      - name: Keine Inline-Skripte im Bau
+        run: |
+          if grep -q '<script>' apps/web/dist/index.html; then
+            echo "Inline-Skript im Produktivbau gefunden — die CSP wäre wirkungslos." >&2
+            exit 1
+          fi

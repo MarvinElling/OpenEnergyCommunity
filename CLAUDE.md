@@ -82,6 +82,39 @@ und die History-Explosion bei Datenupdates.
 
 ---
 
+## Parallele Arbeit in mehreren Worktrees
+
+An diesem Projekt wird zeitweise in mehreren Git-Worktrees gleichzeitig gearbeitet, je
+einer mit eigener Sitzung und eigenem `node_modules`. Damit sich die Zweige nicht in die
+Quere kommen, gilt eine feste Zuständigkeit:
+
+| Zweig | Worktree | Besitzt |
+|---|---|---|
+| `feat/mieterstrom` | `../oec-regulatorik` | `packages/regulatory` |
+| `feat/pmtiles` | `../oec-pipeline` | `data-pipeline` |
+| `feat/verschattung` | `../oec-ertrag` | `packages/pv` |
+| Integration | Hauptverzeichnis | `apps/web`, `packages/optimizer`, gemeinsame Dateien |
+
+**Drei Regeln, die das zusammenhalten:**
+
+1. **Kein Zweig ändert Pakete, die er nicht besitzt.** Wird eine fremde Änderung
+   gebraucht, wird sie angefragt statt vorgenommen.
+2. **`packages/units` ist eingefroren**, solange parallel gearbeitet wird. Acht Pakete
+   hängen daran; jede Änderung dort bricht alle anderen Zweige.
+3. **Gemeinsame Dateien ändert nur die Integration**: `pnpm-lock.yaml`,
+   `vitest.config.ts`, `biome.json`, `tsconfig*.json`, `CLAUDE.md`, `README.md`,
+   `.github/`.
+
+Ein neues Paket braucht nur sein eigenes Verzeichnis und einen Eintrag im Lockfile —
+`pnpm-workspace.yaml` erfasst `packages/*` über ein Muster, und Vitest wie TypeScript
+lösen die Pakete über die pnpm-Verknüpfungen auf. Es gibt bewusst **keine** Alias- oder
+`paths`-Listen, die je Paket gepflegt werden müssten.
+
+Zusammengeführt wird nach Abhängigkeit: reine Paketzweige zuerst, die Integration zuletzt.
+Jeder Merge erst, wenn die CI grün ist.
+
+---
+
 ## Arbeitsweise
 
 **Umfang wird nicht eigenmächtig gekürzt.** Wenn etwas groß ist, ist die Antwort eine
