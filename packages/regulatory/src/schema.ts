@@ -148,6 +148,63 @@ export const RuleSetSchema = z.object({
 export type RuleSet = z.infer<typeof RuleSetSchema>;
 
 /**
+ * Rechtlicher Rahmen eines Liefermodells ohne Tarif.
+ *
+ * Manche Modelle kennen keine gesetzlich bestimmten ct/kWh, sondern nur strukturelle
+ * Voraussetzungen: räumliche Nähe, keine Netzdurchleitung, Messkonzept, Speicher. Der
+ * Preis der Lieferung wird zwischen Anlagenbetreiber und Letztverbraucher verhandelt.
+ *
+ * Ein Beispiel ist die gemeinschaftliche Gebäudeversorgung nach § 42b EnWG: der
+ * Mieterstromzuschlag ist dort ausdrücklich ausgeschlossen (§ 42b Absatz 1 Satz 2), und
+ * das Gesetz regelt die Voraussetzungen, nicht die Vergütung.
+ *
+ * Die Struktur bleibt bewusst schlank. Rechtsparameter, die als reiner Text nur wenig
+ * bringen, werden auf `beschraenkungen` als Klartext geführt — sie erscheinen im
+ * Ergebnis, aber die Rechnung hängt nicht von ihrer maschinellen Auswertung ab.
+ */
+export const SupplyFrameworkSchema = ProvenanceSchema.extend({
+  id: z.string().min(3),
+  bezeichnung: z.string().min(3),
+  /**
+   * Höchste zulässige installierte Leistung in kW; `null`, wenn das Gesetz keine
+   * Obergrenze nennt. Praktisch bindet dann meist eine andere Norm — die wird gesondert
+   * angewandt und nicht hier vermischt.
+   */
+  max_leistung_kw: z.number().finite().positive().nullable().default(null),
+  /** Räumlicher Bezug zwischen Anlage und Abnehmer, so wie er im Gesetz steht. */
+  raum: z.enum(['selbes_gebaeude', 'gleiches_quartier', 'raeumlicher_zusammenhang']),
+  /** Ob die Lieferung ein öffentliches Netz durchlaufen darf. */
+  durchleitung_durch_netz_zulaessig: z.boolean(),
+  /** Vorgeschriebenes Messintervall in Minuten. */
+  mess_intervall_min: z.number().int().positive(),
+  /** Ob ein Speicher zwischen Erzeugung und Lieferung zulässig ist. */
+  speicher_zulaessig: z.boolean(),
+  /**
+   * Ob und welcher EEG-Zuschlag auf die Direktlieferung greift.
+   *
+   * `keine` bedeutet: kein Zuschlag, nur der verhandelte Lieferpreis. Bei
+   * `mieterstromzuschlag` wird zusätzlich zum Lieferpreis der Zuschlag nach § 21 EEG
+   * gezahlt.
+   */
+  eeg_zuschlag: z.enum(['keine', 'mieterstromzuschlag']),
+  /** Weitere Beschränkungen als Klartext, damit sie im Ergebnis sichtbar bleiben. */
+  beschraenkungen: z.array(z.string().min(3)).default([]),
+});
+
+export type SupplyFramework = z.infer<typeof SupplyFrameworkSchema>;
+
+export function loadSupplyFramework(raw: unknown): SupplyFramework {
+  const parsed = SupplyFrameworkSchema.safeParse(raw);
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    throw new Error(
+      `Liefermodell nicht verwendbar: ${first?.path.join('.')} — ${first?.message}`,
+    );
+  }
+  return parsed.data;
+}
+
+/**
  * Lädt ein Regelwerk und weist es zurück, wenn ein Datensatz seine Herkunft nicht belegt.
  *
  * Kein Reparaturversuch, keine Teilübernahme: Ein unvollständiger Datensatz macht das

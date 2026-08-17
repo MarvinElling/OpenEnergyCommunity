@@ -1,0 +1,24 @@
+{
+  "id": "enwg42b-gemeinschaftliche-gebaeudeversorgung",
+  "bezeichnung": "Gemeinschaftliche Gebäudeversorgung nach § 42b EnWG",
+  "fundstelle": "EnWG § 42b Absätze 1 bis 6",
+  "quelle_url": "https://www.gesetze-im-internet.de/enwg_2005/__42b.html",
+  "abgerufen_am": "2026-08-16",
+  "gueltig_ab": "2024-05-16",
+  "gueltig_bis": null,
+  "anmerkung": "Rein liefervertragliches Modell. Der Anlagenbetreiber überlässt einem oder mehreren teilnehmenden Letztverbrauchern Strom aus einer Gebäudestromanlage nach vereinbartem Aufteilungsschlüssel; der Preis (Absatz 2 Nummer 2) wird frei vereinbart, das Gesetz nennt keinen. § 21 Absatz 3 EEG ist nach Absatz 1 Satz 2 ausdrücklich NICHT anzuwenden — es gibt also keinen Mieterstromzuschlag. Der Betreiber ist nach Absatz 3 nicht zur Vollversorgung verpflichtet; der Rest wird vom Letztverbraucher selbst am freien Markt bezogen. Für den ins Netz eingespeisten Überschuss gilt die reguläre Einspeisevergütung nach § 48 Absatz 2 EEG. Rechtlich schlanker als Mieterstrom, weil §§ 40, 41 Absätze 1 bis 4, 6 und 7 sowie § 42 Absatz 1 EnWG (Lieferantenpflichten) nach Absatz 4 nicht anzuwenden sind.",
+  "max_leistung_kw": null,
+  "raum": "selbes_gebaeude",
+  "durchleitung_durch_netz_zulaessig": false,
+  "mess_intervall_min": 15,
+  "speicher_zulaessig": true,
+  "eeg_zuschlag": "keine",
+  "beschraenkungen": [
+    "Verbrauch im selben Gebäude oder einer Nebenanlage dieses Gebäudes (Absatz 1 Nummer 1)",
+    "Keine Durchleitung durch ein Netz (Absatz 1 Nummer 1)",
+    "Viertelstündliche Messung der Strombezugsmengen des Letztverbrauchers (Absatz 1 Nummer 3)",
+    "Gebäudestromnutzungsvertrag mit Aufteilungsschlüssel (Absätze 1 Nummer 4 und 2)",
+    "Rechnerisch aufteilbare Menge je 15-Minuten-Intervall auf min(Erzeugung, Verbrauch aller Teilnehmer) begrenzt (Absatz 5)",
+    "Zwischenspeicherung in Speicheranlage am oder im selben Gebäude zulässig (Absatz 1 Nummer 2)"
+  ]
+}

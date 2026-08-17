@@ -129,7 +129,14 @@ export function applyDegression(
   return Math.round(exact * scale) / scale;
 }
 
-export type OperatorModel = 'volleinspeisung' | 'ueberschusseinspeisung';
+/**
+ * Zwei Tarifpfade der EEG-Einspeisevergütung.
+ *
+ * Betrifft ausschließlich die Wahl zwischen § 48 Absatz 2 (Überschuss) und dem Zuschlag
+ * nach § 48 Absatz 2a (Volleinspeisung). Das übergeordnete Betreibermodell — inklusive
+ * Mieterstrom und § 42b EnWG — wird in `revenue.ts` als `OperatorModel` geführt.
+ */
+export type TariffMode = 'volleinspeisung' | 'ueberschusseinspeisung';
 
 export interface TariffResult {
   /** Anzulegender Wert nach Degression, ct/kWh. */
@@ -162,7 +169,7 @@ function assertWithinStatutoryRange(capacityKW: number): void {
 /** Vergütungssatz für eine Anlage. */
 export function tariffFor(
   capacity: KWp,
-  model: OperatorModel,
+  model: TariffMode,
   commissioning: string,
 ): TariffResult {
   assertWithinStatutoryRange(capacity);
@@ -200,7 +207,7 @@ export interface RevenueResult extends TariffResult {
  */
 export function feedInRevenue(
   capacity: KWp,
-  model: OperatorModel,
+  model: TariffMode,
   commissioning: string,
   exportedKWh: KWh,
 ): RevenueResult {

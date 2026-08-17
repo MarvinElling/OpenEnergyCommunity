@@ -1,0 +1,23 @@
+{
+  "gesetz": "EEG 2023 § 21 in Verbindung mit § 48a",
+  "stand": "2026-08-16",
+  "tarife": [
+    {
+      "id": "eeg48a-mieterstromzuschlag",
+      "bezeichnung": "Mieterstromzuschlag nach § 21 Absatz 3 EEG",
+      "fundstelle": "EEG 2023 § 48a in Verbindung mit § 21 Absatz 3, konkretisiert durch Veröffentlichung der Bundesnetzagentur",
+      "quelle_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/artikel.html",
+      "abgerufen_am": "2026-08-16",
+      "gueltig_ab": "2026-08-01",
+      "gueltig_bis": "2027-01-31",
+      "anmerkung": "§ 48a EEG 2023 bestimmt die Höhe des Zuschlags nicht selbst, sondern verweist auf den Betrag, den die Bundesnetzagentur nach § 19 Absatz 1 Nummer 2 Buchstabe b MaStRV in der am 31.12.2022 geltenden Fassung veröffentlicht — mit § 49 EEG 2022 als Fortschreibungsformel. Die hier hinterlegten Werte sind der Veröffentlichung für Inbetriebnahmen vom 1.8.2026 bis 31.1.2027 entnommen; für spätere Halbjahresfenster ist der Datensatz zu aktualisieren. Der Zuschlag wird NICHT ein zweites Mal nach § 49 abgesenkt — die Absenkung ist in den veröffentlichten Werten bereits enthalten. Bezugsgröße ist die direkt an Letztverbraucher gelieferte und verbrauchte Menge nach § 21 Absatz 3, nicht die Erzeugung.",
+      "stufen": [
+        { "bis_kw": 10, "ct_pro_kwh": 2.51 },
+        { "bis_kw": 40, "ct_pro_kwh": 2.33 },
+        { "bis_kw": 1000, "ct_pro_kwh": 1.57 }
+      ]
+    }
+  ],
+  "degressionen": [],
+  "anpassungen": []
+}
